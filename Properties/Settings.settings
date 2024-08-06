@@ -1,0 +1,12 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="SharepointApp.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="SharepointApp_Attachments_Attachments_Service" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://greencom-erp:3053/Judiciary/WS/Judiciary%20Test/Page/Attachments</Value>
+    </Setting>
+    <Setting Name="SharepointApp_OutwardPayments_OutwardPayment" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.200.5.184:7047/Jumuika/WS/THE%20JUDICIARY-PAYROLL/Codeunit/OutwardPayment</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

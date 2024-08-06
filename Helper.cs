@@ -1,0 +1,317 @@
+﻿using Microsoft.SharePoint.Client;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Web;
+
+namespace SharepointApp
+{
+    public class Helper
+    {
+        public static string siteurl = ConfigurationManager.AppSettings["siteurl"] + "";
+        public static string ODATA_URI = ConfigurationManager.AppSettings["ODATA_URI"] + "";
+        public static string baseurl = ConfigurationManager.AppSettings["BASE_URI"] + "";
+        public static string Doc_ViewUrl = ConfigurationManager.AppSettings["Doc_ViewUrl"] + "";
+        public static string key = "OsakanaW0SY3MamuVuusyAVa+ndUKane";
+        private static readonly string iv = "W1MunduVath31Mun";
+        public class FileDetails
+        {
+            public byte[] FileBytes { get; set; }
+            public string document_number { get; set; }
+            public string file_extension { get; set; }
+            public string docment_type { get; set; }
+            public string description { get; set; }
+            public string filename { get; set; }
+        }
+        public class QueryFileParams
+        {
+            public string document_number { get; set; }
+            public string docment_type { get; set; }
+        }
+        public class BMA
+        {
+            public string FileBase64String { get; set; }
+            public string Document_x0020_Type { get; set; }
+            public string FileName { get; set; }
+            //Invoice
+            public string Invoice_x0020_No { get; set; }
+
+            //Payment Voucher
+            public string PV_x0020_No { get; set; }
+            public string PV_Type { get; set; }
+
+            //Receipt
+            public string Receipt_x0020_No { get; set; }
+            public string Receipt_x0020_Type { get; set; }
+            //Deposit Cashbook
+            public string BankRecNo { get; set; }
+            //Deposit Cashbook
+            public string CashbookNo { get; set; }
+            //AIE
+            public string AIENo { get; set; }
+            public string document_id { get; set; }
+        }
+        public class HRM
+        {
+            public string FileBase64String { get; set; }
+            public string FileName { get; set; }
+            public string BCNO { get; set; }
+            public string Document_x0020_Type { get; set; }
+            public string Employee_x0020_No { get; set; }
+            public string Employee_x0020_First_x0020_Name { get; set; }
+            public string Employee_x0020_Middle_x0020_Name { get; set; }
+            public string Employee_x0020_Last_x0020_Name { get; set; }
+            public string document_id { get; set; }
+        }
+        public class MetaData
+        {
+            public string FileBase64String { get; set; }
+            public string FileName { get; set; }
+            public string Module { get; set; }
+            public string DocumentNo { get; set; }
+            public string DocumentType { get; set; }
+            public string Description { get; set; }
+            public string TableId { get; set; }
+            public string StaffNo { get; set; }
+            public string Employee_First_Name { get; set; }
+            public string Employee_Middle_Name { get; set; }
+            public string Employee_Last_Name { get; set; }
+            public string document_id { get; set; }
+            public string VendorNo { get; set; }
+        }
+        public static string getLibraryname(string module)
+        {
+            string library = "";
+            if (module.Equals("BMA"))
+                library = "Budget Management and Accounting";
+            if (module.Equals("HRMD"))
+                library = "Human Resource Management and Development";
+            if (module.Equals("SCM"))
+                library = "Supply Chain Management";
+            if (module.Equals("PJM"))
+                library = "Project Management";
+            if (module.Equals("AGRC"))
+                library = "Audit Governance Risk and Compliance";
+            if (module.Equals("CRM"))
+                library = "Customer Relations Management";
+            if (module.Equals("EPM"))
+                library = "E-Procurement";
+            if (module.Equals("ERM"))
+                library = "E-Recruitment";
+            if (module.Equals("FNC"))
+                library = "Finance";
+            return library;
+        }
+        public static void updateDocumentId(string library, string documentId)
+        {
+            try
+            {
+                int item_id = Convert.ToInt32((documentId.Split('_')[1] + "").Trim());
+                using (ClientContext clientContext = new ClientContext(Helper.siteurl))
+                {
+                    // Assume that the web site has a library named "Other Documents".
+                    List formLib = clientContext.Web.Lists.GetByTitle(library);
+                    ListItem item = formLib.GetItemById(item_id);
+                    clientContext.Load(item);
+                    FieldCollection fields = formLib.Fields;
+                    clientContext.Load(fields);
+                    clientContext.ExecuteQuery();
+                    item["DocumentId"] = documentId;
+                    item.Update();
+                    clientContext.ExecuteQuery();
+                }
+            }
+            catch (Exception ex)
+            {
+                Helper.writeToFile(ex.Message, "updateDocumentIdErr.txt");
+            }
+        }
+        public static string EncryptNew(string plainText)
+        {
+            using (Aes aes = Aes.Create())
+            {
+                aes.Key = Encoding.UTF8.GetBytes(key);
+                aes.IV = Encoding.UTF8.GetBytes(iv);
+
+                ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    using (CryptoStream cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+                    {
+                        using (StreamWriter sw = new StreamWriter(cs))
+                        {
+                            sw.Write(plainText);
+                        }
+                    }
+                    return Convert.ToBase64String(ms.ToArray());
+                }
+            }
+        }
+
+        public static string DecryptNew(string cipherText)
+        {
+            byte[] cipherTextBytes = Convert.FromBase64String(cipherText);
+            byte[] keyBytes = Encoding.UTF8.GetBytes(key);
+            byte[] ivBytes = Encoding.UTF8.GetBytes(iv);
+
+            if (keyBytes.Length != 32 || ivBytes.Length != 16)
+            {
+                throw new ArgumentException("Key must be 32 bytes and IV must be 16 bytes.");
+            }
+
+            using (Aes aes = Aes.Create())
+            {
+                aes.Key = keyBytes;
+                aes.IV = ivBytes;
+                aes.Padding = PaddingMode.PKCS7;
+
+                ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+
+                using (MemoryStream msDecrypt = new MemoryStream(cipherTextBytes))
+                {
+                    using (CryptoStream csDecrypt = new CryptoStream(msDecrypt, decryptor, CryptoStreamMode.Read))
+                    {
+                        using (StreamReader srDecrypt = new StreamReader(csDecrypt))
+                        {
+                            return srDecrypt.ReadToEnd();
+                        }
+                    }
+                }
+            }
+        }
+        public static void saveAttachment(string docno, string link, string document_id, string module, string FileName,string tableid)
+        {
+            try
+            {
+                Helper.writeToFile(docno + "," + link + "," + document_id + "," + module + "," + FileName, "saveAttachment.txt");
+                /*Attachments.Attachments card = new Attachments.Attachments();
+                Attachments.Attachments_Service svc = new Attachments.Attachments_Service();
+                svc.Url = baseurl + "Page/Attachments";
+                svc.UseDefaultCredentials = true;
+                card.Document_No = docno;
+                card.DocumentID = document_id;
+                card.Link = link;
+                card.Module = module;
+                card.FileName = FileName;
+                svc.Create(ref card);*/
+                OutwardPayments.OutwardPayment svc = new OutwardPayments.OutwardPayment();
+                svc.Url = baseurl + "Codeunit/OutwardPayment";
+                svc.UseDefaultCredentials = true;
+                string mess = svc.InsertDocDBMS(docno, link, module, FileName, document_id, tableid);
+                Helper.writeToFile(mess, "InsertDocDBMS.txt");
+            }
+            catch (Exception ex)
+            {
+                Helper.writeToFile(ex.Message, docno + "_saveAttachmentErr.txt");
+            }
+        }
+
+        public static string Encrypt(string toEncrypt, bool useHashing)
+        {
+            byte[] keyArray;
+            byte[] toEncryptArray = UTF8Encoding.UTF8.GetBytes(toEncrypt);
+
+            System.Configuration.AppSettingsReader settingsReader =
+                                                new AppSettingsReader();
+            // Get the key from config file
+
+            //(string)settingsReader.GetValue("Encryption_Key", typeof(String));
+            //System.Windows.Forms.MessageBox.Show(key);
+            //If hashing use get hashcode regards to your key
+            if (useHashing)
+            {
+                MD5CryptoServiceProvider hashmd5 = new MD5CryptoServiceProvider();
+                keyArray = hashmd5.ComputeHash(UTF8Encoding.UTF8.GetBytes(key));
+                //Always release the resources and flush data
+                // of the Cryptographic service provide. Best Practice
+
+                hashmd5.Clear();
+            }
+            else
+                keyArray = Convert.FromBase64String(key);
+
+            TripleDESCryptoServiceProvider tdes = new TripleDESCryptoServiceProvider();
+            //set the secret key for the tripleDES algorithm
+            tdes.Key = keyArray;
+            //mode of operation. there are other 4 modes.
+            //We choose ECB(Electronic code Book)
+            tdes.Mode = CipherMode.ECB;
+            //padding mode(if any extra byte added)
+
+            tdes.Padding = PaddingMode.PKCS7;
+
+            ICryptoTransform cTransform = tdes.CreateEncryptor();
+            //transform the specified region of bytes array to resultArray
+            byte[] resultArray =
+              cTransform.TransformFinalBlock(toEncryptArray, 0,
+              toEncryptArray.Length);
+            //Release resources held by TripleDes Encryptor
+            tdes.Clear();
+            //Return the encrypted data into unreadable string format
+            return Convert.ToBase64String(resultArray, 0, resultArray.Length);
+        }
+        public static string Decrypt(string cipherString, bool useHashing)
+        {
+            byte[] keyArray;
+            //get the byte code of the string
+
+            byte[] toEncryptArray = Convert.FromBase64String(cipherString);
+
+            System.Configuration.AppSettingsReader settingsReader =
+                                                new AppSettingsReader();
+            //Get your key from config file to open the lock!
+            //(string)settingsReader.GetValue("Encryption_Key", typeof(String));
+
+            if (useHashing)
+            {
+                //if hashing was used get the hash code with regards to your key
+                MD5CryptoServiceProvider hashmd5 = new MD5CryptoServiceProvider();
+                keyArray = hashmd5.ComputeHash(UTF8Encoding.UTF8.GetBytes(key));
+                //release any resource held by the MD5CryptoServiceProvider
+
+                hashmd5.Clear();
+            }
+            else
+            {
+                //if hashing was not implemented get the byte code of the key
+                keyArray = Convert.FromBase64String(key);
+            }
+
+            TripleDESCryptoServiceProvider tdes = new TripleDESCryptoServiceProvider();
+            //set the secret key for the tripleDES algorithm
+            tdes.Key = keyArray;
+            //mode of operation. there are other 4 modes. 
+            //We choose ECB(Electronic code Book)
+
+            tdes.Mode = CipherMode.ECB;
+            //padding mode(if any extra byte added)
+            tdes.Padding = PaddingMode.PKCS7;
+
+            ICryptoTransform cTransform = tdes.CreateDecryptor();
+            byte[] resultArray = cTransform.TransformFinalBlock(
+                                 toEncryptArray, 0, toEncryptArray.Length);
+            //Release resources held by TripleDes Encryptor                
+            tdes.Clear();
+            //return the Clear decrypted TEXT
+            return UTF8Encoding.UTF8.GetString(resultArray);
+        }
+        public static void writeToFile(String content, String filename = "data.txt")
+        {
+            string FileLocation = "C:\\SPLogs\\" + filename;
+            string text = "";
+            try
+            {
+                StreamWriter w = new StreamWriter(FileLocation);
+                string v = (content + " Time is " + DateTime.Now);
+                w.Write(v);
+                w.Close();
+            }
+            catch (Exception ex) { }
+        }
+    }
+}

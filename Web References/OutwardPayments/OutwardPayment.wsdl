@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:tns="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment" targetNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <schema elementFormDefault="qualified" targetNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment" xmlns="http://www.w3.org/2001/XMLSchema">
+      <element name="GetAccessToken">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="GetAccessToken_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetNextEntryNo">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="GetNextEntryNo_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="int" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="InsertDocDBMS">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="document_No" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="link" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="module" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="fileName" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="docId" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="tableId" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="InsertDocDBMS_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="OutPaymentBuffer">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="payeeAccountNo" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="amount" type="decimal" />
+            <element minOccurs="1" maxOccurs="1" name="payingBankAcc" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="transactionDate" type="dateTime" />
+            <element minOccurs="1" maxOccurs="1" name="ftReference" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="statusMessage" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="transStatusMessage" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="merchantId" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="beneficiaryName" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="retrievalRefNumber" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="amountCurrency" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="status" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="paid" type="boolean" />
+            <element minOccurs="1" maxOccurs="1" name="statusCode" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="statusDesc" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="transactionStatus" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="transactionMessage" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="OutPaymentBuffer_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="convertDocToBase64">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="convertDocToBase64_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+    </schema>
+  </types>
+  <message name="GetAccessToken">
+    <part name="parameters" element="tns:GetAccessToken" />
+  </message>
+  <message name="GetAccessToken_Result">
+    <part name="parameters" element="tns:GetAccessToken_Result" />
+  </message>
+  <message name="GetNextEntryNo">
+    <part name="parameters" element="tns:GetNextEntryNo" />
+  </message>
+  <message name="GetNextEntryNo_Result">
+    <part name="parameters" element="tns:GetNextEntryNo_Result" />
+  </message>
+  <message name="InsertDocDBMS">
+    <part name="parameters" element="tns:InsertDocDBMS" />
+  </message>
+  <message name="InsertDocDBMS_Result">
+    <part name="parameters" element="tns:InsertDocDBMS_Result" />
+  </message>
+  <message name="OutPaymentBuffer">
+    <part name="parameters" element="tns:OutPaymentBuffer" />
+  </message>
+  <message name="OutPaymentBuffer_Result">
+    <part name="parameters" element="tns:OutPaymentBuffer_Result" />
+  </message>
+  <message name="convertDocToBase64">
+    <part name="parameters" element="tns:convertDocToBase64" />
+  </message>
+  <message name="convertDocToBase64_Result">
+    <part name="parameters" element="tns:convertDocToBase64_Result" />
+  </message>
+  <portType name="OutwardPayment_Port">
+    <operation name="GetAccessToken">
+      <input name="GetAccessToken" message="tns:GetAccessToken" />
+      <output name="GetAccessToken_Result" message="tns:GetAccessToken_Result" />
+    </operation>
+    <operation name="GetNextEntryNo">
+      <input name="GetNextEntryNo" message="tns:GetNextEntryNo" />
+      <output name="GetNextEntryNo_Result" message="tns:GetNextEntryNo_Result" />
+    </operation>
+    <operation name="InsertDocDBMS">
+      <input name="InsertDocDBMS" message="tns:InsertDocDBMS" />
+      <output name="InsertDocDBMS_Result" message="tns:InsertDocDBMS_Result" />
+    </operation>
+    <operation name="OutPaymentBuffer">
+      <input name="OutPaymentBuffer" message="tns:OutPaymentBuffer" />
+      <output name="OutPaymentBuffer_Result" message="tns:OutPaymentBuffer_Result" />
+    </operation>
+    <operation name="convertDocToBase64">
+      <input name="convertDocToBase64" message="tns:convertDocToBase64" />
+      <output name="convertDocToBase64_Result" message="tns:convertDocToBase64_Result" />
+    </operation>
+  </portType>
+  <binding name="OutwardPayment_Binding" type="tns:OutwardPayment_Port">
+    <binding transport="http://schemas.xmlsoap.org/soap/http" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+    <operation name="GetAccessToken">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetAccessToken" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="GetAccessToken">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="GetAccessToken_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="GetNextEntryNo">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetNextEntryNo" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="GetNextEntryNo">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="GetNextEntryNo_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="InsertDocDBMS">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:InsertDocDBMS" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="InsertDocDBMS">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="InsertDocDBMS_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="OutPaymentBuffer">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:OutPaymentBuffer" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="OutPaymentBuffer">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="OutPaymentBuffer_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="convertDocToBase64">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:convertDocToBase64" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="convertDocToBase64">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="convertDocToBase64_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+  </binding>
+  <service name="OutwardPayment">
+    <port name="OutwardPayment_Port" binding="tns:OutwardPayment_Binding">
+      <address location="http://10.200.5.184:7047/Jumuika/WS/THE%20JUDICIARY-PAYROLL/Codeunit/OutwardPayment" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+    </port>
+  </service>
+</definitions>
