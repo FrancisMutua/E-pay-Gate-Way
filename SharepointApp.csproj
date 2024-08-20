@@ -193,6 +193,13 @@
     <Compile Include="EDMS\documentViewer.aspx.designer.cs">
       <DependentUpon>documentViewer.aspx</DependentUpon>
     </Compile>
+    <Compile Include="EDMS\FileUpload.aspx.cs">
+      <DependentUpon>FileUpload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EDMS\FileUpload.aspx.designer.cs">
+      <DependentUpon>FileUpload.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -224,6 +231,7 @@
     <Content Include="CTS\ViewRVOrder.aspx" />
     <Content Include="CustomView.aspx" />
     <Content Include="EDMS\documentViewer.aspx" />
+    <Content Include="EDMS\FileUpload.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
