@@ -24,6 +24,15 @@ namespace SharepointApp.CTS
         protected global::System.Web.UI.HtmlControls.HtmlIframe Iframe1;
 
         /// <summary>
+        /// lblNoDoc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl lblNoDoc;
+
+        /// <summary>
         /// documentIframe control.
         /// </summary>
         /// <remarks>
@@ -31,5 +40,23 @@ namespace SharepointApp.CTS
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlIframe documentIframe;
+
+        /// <summary>
+        /// lbl_base64 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl lbl_base64;
+
+        /// <summary>
+        /// lblMime control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl lblMime;
     }
 }

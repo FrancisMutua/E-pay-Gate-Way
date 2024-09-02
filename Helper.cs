@@ -16,6 +16,8 @@ namespace SharepointApp
         public static string ODATA_URI = ConfigurationManager.AppSettings["ODATA_URI"] + "";
         public static string baseurl = ConfigurationManager.AppSettings["BASE_URI"] + "";
         public static string Doc_ViewUrl = ConfigurationManager.AppSettings["Doc_ViewUrl"] + "";
+        public static string CTS_Docs_Base_Url = ConfigurationManager.AppSettings["CTS_Docs_Base_Url"] + "";
+        public static string Doc_Upload_API = ConfigurationManager.AppSettings["Doc_Upload_API"] + "";
         public static string key = "OsakanaW0SY3MamuVuusyAVa+ndUKane";
         private static readonly string iv = "W1MunduVath31Mun";
         public class FileDetails
