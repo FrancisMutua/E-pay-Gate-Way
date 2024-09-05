@@ -20,8 +20,13 @@ namespace SharepointApp.Controllers
         // POST api/<controller>
         public async Task<IHttpActionResult> PostAsync(MetaData details)
         {
-            Helper.writeToFile("Calling ", "Upload.txt");
-            string module = details.Module.ToUpper();
+            Helper.writeToFile("Calling1 ", "Upload.txt");
+            string module = "";
+            try
+            {
+                module = (details.Module + "").ToUpper();
+                Helper.writeToFile("module= " + module, "Upload.txt");
+            }catch(Exception ex) { }
             string documentid = ""; string BCNO = "";
             string doc_type = ""; string filename = "";
             string base64String = "";
@@ -32,6 +37,7 @@ namespace SharepointApp.Controllers
                 base64String = details.FileBase64String;
             }
             catch (Exception ex) { }
+            Helper.writeToFile("Calling2 ", "Upload.txt");
             if (string.IsNullOrEmpty(base64String))
             {
                 return Ok(new
@@ -40,6 +46,7 @@ namespace SharepointApp.Controllers
                     message = "Kindly attach a file!",
                 });
             }
+            Helper.writeToFile("Calling3 ", "Upload.txt");
             byte[] documentBytes = Convert.FromBase64String(base64String);
             tableId = details.TableId;
             if (string.IsNullOrEmpty(tableId))
@@ -50,6 +57,7 @@ namespace SharepointApp.Controllers
                     message = "Table Id is required!",
                 });
             }
+            Helper.writeToFile("Calling4 ", "Upload.txt");
             doc_type = details.DocumentType;
             filename = details.FileName;
             string extension = "";
@@ -58,6 +66,7 @@ namespace SharepointApp.Controllers
                 document_no = details.DocumentNo.Trim();
             }
             catch (Exception ex) { }
+            Helper.writeToFile("Calling5 ", "Upload.txt");
             try { extension = System.IO.Path.GetExtension(filename); } catch (Exception ex) { }
             string newfilename = filename.Replace(extension, "");
             filename = module + "_" + newfilename + "_" + document_no.Replace("/", "-").Replace("\\", "-") + "" + extension;

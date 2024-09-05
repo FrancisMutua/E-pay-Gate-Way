@@ -34,8 +34,8 @@ namespace SharepointApp.CTS
                 string pv_no = (Request.QueryString["pv_no"] + "").Trim().ToLower();
                 if (string.IsNullOrEmpty(pv_no))
                 {
-                    lblNoDoc.InnerText = "Parameter pv_no(Payment Voucher Number) is required!";
-                    return;
+                    /*lblNoDoc.InnerText = "Parameter pv_no(Payment Voucher Number) is required!";
+                    return;*/
                 }
                 var url = Helper.CTS_Docs_Base_Url + invoice_item_id;
                 /*var url = $"http://10.200.5.175/cts_erp/Oauth2/Auth/get_refund_docs_base_64_erp?fee_invoice_item_id={invoice_item_id}";
@@ -89,6 +89,8 @@ namespace SharepointApp.CTS
 
                         try
                         {
+                            if (string.IsNullOrEmpty(pv_no))
+                                return;
                             //Upload The Document to Sharepoint
                             var client_Edms = new HttpClient();
                             var request_Edms = new HttpRequestMessage(HttpMethod.Post, Helper.Doc_Upload_API);
