@@ -63,7 +63,7 @@ namespace SharepointApp.EDMS
                         Microsoft.SharePoint.Client.File file = item.File;
                         clientContext.Load(file);
                         clientContext.ExecuteQuery();
-                        string fileUrl = "http://erpedmsappsev/" + file.ServerRelativeUrl;
+                        string fileUrl = Helper.siteurl + file.ServerRelativeUrl;
                         Helper.writeToFile(fileUrl, "fileUrl.txt");
 
                         //This is a document viewer
@@ -82,9 +82,19 @@ namespace SharepointApp.EDMS
                         string file_ext = System.IO.Path.GetExtension(file.Name).ToLower();
                         string fileType = getFiletypes(file_ext); // Adjust file type as needed
                         Helper.writeToFile(fileType, "fileType.txt");
-                        Iframe1.Src = fileUrl;
-                        documentIframe.Attributes["src"] = $"data:{fileType};base64,{base64String}";
+                        /*Iframe1.Src = fileUrl;
+                        documentIframe.Attributes["src"] = $"data:{fileType};base64,{base64String}";*/
                         Helper.writeToFile(base64String, "base64String.txt");
+                        if (!string.IsNullOrEmpty(base64String))
+                        {
+                            lbl_base64.InnerText = base64String;
+                            lblMime.InnerText = fileType;
+                        }
+                        else
+                        {
+                            lblNoDoc.InnerText = "File Not Found";
+                            //documentIframe.Visible = false;
+                        }
                     }
                 }
 

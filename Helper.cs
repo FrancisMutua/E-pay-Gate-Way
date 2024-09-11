@@ -71,6 +71,7 @@ namespace SharepointApp
         }
         public class MetaData
         {
+            public byte[] FileContent { get; set; }
             public string FileBase64String { get; set; }
             public string FileName { get; set; }
             public string Module { get; set; }

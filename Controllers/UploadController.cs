@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json.Linq;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -18,15 +19,23 @@ namespace SharepointApp.Controllers
         string Doc_ViewUrl = Helper.Doc_ViewUrl;
         string tableId = "";
         // POST api/<controller>
-        public async Task<IHttpActionResult> PostAsync(MetaData details)
+        public async Task<IHttpActionResult> PostAsync([FromBody] MetaData details)
         {
             Helper.writeToFile("Calling1 ", "Upload.txt");
+            string jsonData = "";
+            try
+            {
+                jsonData = Newtonsoft.Json.JsonConvert.SerializeObject(details);
+                Helper.writeToFile(jsonData, "UploadjsonData.txt");
+            }
+            catch (Exception ex) { }
             string module = "";
             try
             {
                 module = (details.Module + "").ToUpper();
                 Helper.writeToFile("module= " + module, "Upload.txt");
-            }catch(Exception ex) { }
+            }
+            catch (Exception ex) { }
             string documentid = ""; string BCNO = "";
             string doc_type = ""; string filename = "";
             string base64String = "";
@@ -36,7 +45,10 @@ namespace SharepointApp.Controllers
             {
                 base64String = details.FileBase64String;
             }
-            catch (Exception ex) { }
+            catch (Exception ex)
+            {
+                Helper.writeToFile(ex.Message, "base64StringErr.txt");
+            }
             Helper.writeToFile("Calling2 ", "Upload.txt");
             if (string.IsNullOrEmpty(base64String))
             {
@@ -47,7 +59,26 @@ namespace SharepointApp.Controllers
                 });
             }
             Helper.writeToFile("Calling3 ", "Upload.txt");
-            byte[] documentBytes = Convert.FromBase64String(base64String);
+            byte[] documentBytes = null;
+            try
+            {
+                documentBytes = details.FileContent;
+            }
+            catch (Exception ex) { };
+            try
+            {
+                if (documentBytes == null)
+                    documentBytes = Convert.FromBase64String(base64String);
+            }
+            catch (Exception ex)
+            {
+                Helper.writeToFile(ex.Message, "FromBase64StringERR.txt");
+            }
+            if (documentBytes == null)
+            {
+                Helper.writeToFile("Null", "NulldocumentBytes.txt");
+                return InternalServerError();
+            }
             tableId = details.TableId;
             if (string.IsNullOrEmpty(tableId))
             {
@@ -115,11 +146,31 @@ namespace SharepointApp.Controllers
                         var formLib = client.Web.Lists.GetByTitle(library);
                         client.Load(formLib.RootFolder);
                         client.ExecuteQuery();
-                        Microsoft.SharePoint.Client.FileCreationInformation fileCreationInfo = new Microsoft.SharePoint.Client.FileCreationInformation();
+
+
+                        // Stream creation from documentBytes
+                        using (System.IO.MemoryStream stream = new System.IO.MemoryStream(documentBytes))
+                        {
+                            string fileUrl = formLib.RootFolder.ServerRelativeUrl + "/" + filename;
+                            Microsoft.SharePoint.Client.File.SaveBinaryDirect(client, fileUrl, stream, true); // true for overwriting the file
+                        }
+
+                        // Now get the uploaded file and update its metadata
+                        // Now get the uploaded file and update its metadata
+                        string fileRelativeUrl = formLib.RootFolder.ServerRelativeUrl + "/" + filename;
+                        Microsoft.SharePoint.Client.File uploadFile = client.Web.GetFileByServerRelativeUrl(fileRelativeUrl);
+                        client.Load(uploadFile);
+                        client.ExecuteQuery();
+
+
+
+                        /*Microsoft.SharePoint.Client.FileCreationInformation fileCreationInfo = new Microsoft.SharePoint.Client.FileCreationInformation();
                         fileCreationInfo.Url = filename;
                         fileCreationInfo.Overwrite = true;
                         fileCreationInfo.Content = documentBytes;
-                        Microsoft.SharePoint.Client.File uploadFile = formLib.RootFolder.Files.Add(fileCreationInfo);
+                        Microsoft.SharePoint.Client.File uploadFile = formLib.RootFolder.Files.Add(fileCreationInfo);*/
+
+
                         Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;
                         item["Document_x0020_Type"] = doc_type;
                         BCNO = document_no;
@@ -406,7 +457,7 @@ namespace SharepointApp.Controllers
             url = Doc_ViewUrl + parameters;
             //------------------------------Save View Link-------------------------------
             if (!string.IsNullOrEmpty(documentid))
-                try { Helper.saveAttachment(BCNO, url, documentid, library, filename,tableId); } catch (Exception ex) { Helper.writeToFile(ex.Message, module + "_saveAttachment.txt"); }
+                try { Helper.saveAttachment(BCNO, url, documentid, library, filename, tableId); } catch (Exception ex) { Helper.writeToFile(ex.Message, module + "_saveAttachment.txt"); }
 
             if (module.Equals("EPM") || module.Equals("ERM"))//E-Procurement
             {
@@ -501,7 +552,7 @@ namespace SharepointApp.Controllers
                     parameters = "document_id=" + Helper.EncryptNew(documentid);
                     url = Doc_ViewUrl + parameters;
                     if (!string.IsNullOrEmpty(documentid))
-                        try { Helper.saveAttachment(BCNO, url, documentid, description, details.VendorNo,tableId); } catch (Exception ex) { Helper.writeToFile(ex.Message, module + "_saveAttachment.txt"); }
+                        try { Helper.saveAttachment(BCNO, url, documentid, description, details.VendorNo, tableId); } catch (Exception ex) { Helper.writeToFile(ex.Message, module + "_saveAttachment.txt"); }
 
                     //Console.WriteLine("Uploaded file: " + filePath);
                     s = "9";
