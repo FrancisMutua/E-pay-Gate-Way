@@ -168,6 +168,7 @@
     <Compile Include="Controllers\BMAController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\HRMDController.cs" />
+    <Compile Include="Controllers\RemoveFileController.cs" />
     <Compile Include="Controllers\RetrieveController.cs" />
     <Compile Include="Controllers\UploadAttachmentsController.cs" />
     <Compile Include="Controllers\UploadController.cs" />
