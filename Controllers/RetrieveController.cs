@@ -19,6 +19,7 @@ namespace SharepointApp.Controllers
         string doc_type = "";
         string module = "";
         string base64String = "";
+        string mime = "";
         // POST api/<controller>
         public async Task<IHttpActionResult> PostAsync(MetaData details)
         {
@@ -85,7 +86,7 @@ namespace SharepointApp.Controllers
                     // Assume that the web site has a library named "Other Documents".
                     List formLib = clientContext.Web.Lists.GetByTitle(library);
                     ListItem item = null;
-              
+
                     item = formLib.GetItemById(id);
                     clientContext.Load(item);
                     FieldCollection fields = formLib.Fields;
@@ -96,7 +97,8 @@ namespace SharepointApp.Controllers
                         Microsoft.SharePoint.Client.File file = item.File;
                         clientContext.Load(file);
                         clientContext.ExecuteQuery();
-
+                        string file_ext = System.IO.Path.GetExtension(file.Name).ToLower();
+                        mime = Helper.getFiletypes(file_ext);
                         // Download document bytes
                         FileInformation fileInfo = Microsoft.SharePoint.Client.File.OpenBinaryDirect(clientContext, file.ServerRelativeUrl);
                         var fileStream = fileInfo.Stream;
@@ -120,6 +122,7 @@ namespace SharepointApp.Controllers
                     status_code = 1,
                     message = ex.Message,
                     FileBase64String = base64String,
+                    Mime = mime,
                 });
             }
 
@@ -135,6 +138,7 @@ namespace SharepointApp.Controllers
                     status_code = 0,
                     message = "success",
                     FileBase64String = base64String,
+                    Mime = mime,
                 });
             }
             else
@@ -144,6 +148,7 @@ namespace SharepointApp.Controllers
                     status_code = 1,
                     message = "Retrieval failed",
                     FileBase64String = base64String,
+                    Mime = mime,
                 });
             }
         }
@@ -226,7 +231,8 @@ namespace SharepointApp.Controllers
                         Microsoft.SharePoint.Client.File file = item.File;
                         clientContext.Load(file);
                         clientContext.ExecuteQuery();
-
+                        string file_ext = System.IO.Path.GetExtension(file.Name).ToLower();
+                        mime = Helper.getFiletypes(file_ext);
                         // Download document bytes
                         FileInformation fileInfo = Microsoft.SharePoint.Client.File.OpenBinaryDirect(clientContext, file.ServerRelativeUrl);
                         var fileStream = fileInfo.Stream;
@@ -250,6 +256,7 @@ namespace SharepointApp.Controllers
                     status_code = 1,
                     message = ex.Message,
                     FileBase64String = base64String,
+                    Mime = mime,
                 });
             }
 
@@ -265,6 +272,7 @@ namespace SharepointApp.Controllers
                     status_code = 0,
                     message = "success",
                     FileBase64String = base64String,
+                    Mime = mime,
                 });
             }
             else
@@ -274,6 +282,7 @@ namespace SharepointApp.Controllers
                     status_code = 1,
                     message = "Retrieval failed",
                     FileBase64String = base64String,
+                    Mime = mime,
                 });
             }
         }

@@ -303,6 +303,105 @@ namespace SharepointApp
             //return the Clear decrypted TEXT
             return UTF8Encoding.UTF8.GetString(resultArray);
         }
+        public static string getFiletypes(string filename)
+        {
+            // Get the file extension
+            string fileExtension = System.IO.Path.GetExtension(filename).ToLower();
+
+            // Determine the file type
+            string fileType;
+            switch (fileExtension)
+            {
+                case ".pdf":
+                    fileType = "application/pdf";
+                    break;
+                case ".jpg":
+                case ".jpeg":
+                    fileType = "image/jpeg";
+                    break;
+                case ".png":
+                    fileType = "image/png";
+                    break;
+                case ".gif":
+                    fileType = "image/gif";
+                    break;
+                case ".bmp":
+                    fileType = "image/bmp";
+                    break;
+                case ".tiff":
+                case ".tif":
+                    fileType = "image/tiff";
+                    break;
+                case ".svg":
+                    fileType = "image/svg+xml";
+                    break;
+                case ".xls":
+                    fileType = "application/vnd.ms-excel";
+                    break;
+                case ".xlsx":
+                    fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+                    break;
+                case ".doc":
+                    fileType = "application/msword";
+                    break;
+                case ".docx":
+                    fileType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+                    break;
+                case ".ppt":
+                    fileType = "application/vnd.ms-powerpoint";
+                    break;
+                case ".pptx":
+                    fileType = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+                    break;
+                case ".txt":
+                    fileType = "text/plain";
+                    break;
+                case ".csv":
+                    fileType = "text/csv";
+                    break;
+                case ".html":
+                case ".htm":
+                    fileType = "text/html";
+                    break;
+                case ".xml":
+                    fileType = "application/xml";
+                    break;
+                case ".json":
+                    fileType = "application/json";
+                    break;
+                case ".zip":
+                    fileType = "application/zip";
+                    break;
+                case ".rar":
+                    fileType = "application/x-rar-compressed";
+                    break;
+                case ".7z":
+                    fileType = "application/x-7z-compressed";
+                    break;
+                case ".mp3":
+                    fileType = "audio/mpeg";
+                    break;
+                case ".wav":
+                    fileType = "audio/wav";
+                    break;
+                case ".mp4":
+                    fileType = "video/mp4";
+                    break;
+                case ".avi":
+                    fileType = "video/x-msvideo";
+                    break;
+                case ".mov":
+                    fileType = "video/quicktime";
+                    break;
+                case ".wmv":
+                    fileType = "video/x-ms-wmv";
+                    break;
+                default:
+                    fileType = "application/octet-stream"; // Default binary type
+                    break;
+            }
+            return fileType;
+        }
         public static void writeToFile(String content, String filename = "data.txt")
         {
             string FileLocation = "C:\\SPLogs\\" + filename;

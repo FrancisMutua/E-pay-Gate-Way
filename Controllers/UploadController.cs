@@ -89,7 +89,7 @@ namespace SharepointApp.Controllers
                 });
             }
             Helper.writeToFile("Calling4 ", "Upload.txt");
-            doc_type = details.DocumentType;
+            doc_type = details.DocumentType.Trim().ToUpper();
             filename = details.FileName;
             string extension = "";
             try
@@ -149,6 +149,30 @@ namespace SharepointApp.Controllers
 
 
                         // Stream creation from documentBytes
+                        /*using (System.IO.MemoryStream stream = new System.IO.MemoryStream(documentBytes))
+                         {
+                             string fileUrl = formLib.RootFolder.ServerRelativeUrl + "/" + filename;
+                             Microsoft.SharePoint.Client.File.SaveBinaryDirect(client, fileUrl, stream, true); // true for overwriting the file
+                         }
+
+   
+                         // Now get the uploaded file and update its metadata
+                         string fileRelativeUrl = formLib.RootFolder.ServerRelativeUrl + "/" + filename;
+                         Microsoft.SharePoint.Client.File uploadFile = client.Web.GetFileByServerRelativeUrl(fileRelativeUrl);
+                         client.Load(uploadFile);
+                         client.ExecuteQuery();*/
+
+
+
+                        /* Microsoft.SharePoint.Client.FileCreationInformation fileCreationInfo = new Microsoft.SharePoint.Client.FileCreationInformation();
+                         fileCreationInfo.Url = filename;
+                         fileCreationInfo.Overwrite = true;
+                         fileCreationInfo.Content = documentBytes;
+                         Microsoft.SharePoint.Client.File uploadFile = formLib.RootFolder.Files.Add(fileCreationInfo);*/
+
+
+
+                        // Stream creation from documentBytes
                         using (System.IO.MemoryStream stream = new System.IO.MemoryStream(documentBytes))
                         {
                             string fileUrl = formLib.RootFolder.ServerRelativeUrl + "/" + filename;
@@ -156,24 +180,47 @@ namespace SharepointApp.Controllers
                         }
 
                         // Now get the uploaded file and update its metadata
-                        // Now get the uploaded file and update its metadata
                         string fileRelativeUrl = formLib.RootFolder.ServerRelativeUrl + "/" + filename;
                         Microsoft.SharePoint.Client.File uploadFile = client.Web.GetFileByServerRelativeUrl(fileRelativeUrl);
                         client.Load(uploadFile);
                         client.ExecuteQuery();
 
 
-
-                        /*Microsoft.SharePoint.Client.FileCreationInformation fileCreationInfo = new Microsoft.SharePoint.Client.FileCreationInformation();
-                        fileCreationInfo.Url = filename;
-                        fileCreationInfo.Overwrite = true;
-                        fileCreationInfo.Content = documentBytes;
-                        Microsoft.SharePoint.Client.File uploadFile = formLib.RootFolder.Files.Add(fileCreationInfo);*/
-
-
                         Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;
+                        //Clean doc types
+                        if (doc_type.Equals("INVOICE"))
+                            doc_type = "Invoice";
+                        if (doc_type.Equals("VOUCHER"))
+                            doc_type = "Voucher";
+                        if (doc_type.Equals("RECEIPT"))
+                            doc_type = "Receipt";
+                        if (doc_type.Equals("DEPOSIT CASHBOOK"))
+                            doc_type = "Deposit Cashbook";
+                        if (doc_type.Equals("BANK RECONCILIATION"))
+                            doc_type = "Bank Reconciliation";
+                        if (doc_type.Equals("ID NO"))
+                            doc_type = "Id No";
+                        if (doc_type.Equals("ID NO"))
+                            doc_type = "Id No";
+                        if (doc_type.Equals("REVENUE_RECEIPTS"))
+                            doc_type = "Revenue_Receipts";
+                        if (doc_type.Equals("DEPOSIT_RECEIPTS"))
+                            doc_type = "Deposit_Receipts";
+                        if (doc_type.Equals("RECURRENT_RECEIPTS"))
+                            doc_type = "Recurrent_Receipts";
+                        if (doc_type.Equals("DEVELOPMENT_RECEIPTS"))
+                            doc_type = "Development_Receipts";
+                        if (doc_type.Equals("AIEs"))
+                            doc_type = "AIES";
+
                         item["Document_x0020_Type"] = doc_type;
                         BCNO = document_no;
+                        item["Invoice_x0020_No"] = "n/a";
+                        item["PV_x0020_No"] = "n/a";
+                        item["Receipt_x0020_No"] = "n/a";
+                        item["AIENo"] = "n/a";
+                        item["CashbookNo"] = "n/a";
+                        item["BankRecNo"] = "n/a";
                         if (doc_type.Equals("Invoice"))
                         {
                             item["Invoice_x0020_No"] = document_no;
@@ -181,7 +228,6 @@ namespace SharepointApp.Controllers
                         if (doc_type.Equals("Voucher"))
                         {
                             item["PV_x0020_No"] = document_no;
-                            // item["PV_Type"] = PV_Type;
                         }
                         if (doc_type.Equals("Receipt"))
                         {
@@ -196,7 +242,7 @@ namespace SharepointApp.Controllers
                         {
                             item["BankRecNo"] = document_no;
                         }
-                        if (doc_type.Equals("AIE"))
+                        if (doc_type.Equals("AIEs"))
                         {
                             item["AIENo"] = document_no;
                         }
@@ -205,6 +251,20 @@ namespace SharepointApp.Controllers
                         client.Load(uploadFile);
                         client.Load(item, i => i["ID"]);
                         client.ExecuteQuery();
+                        // Check if the file is checked out and check it in
+                        if (uploadFile.CheckOutType != Microsoft.SharePoint.Client.CheckOutType.None)
+                        {
+                            uploadFile.CheckIn("Checking in file after upload", Microsoft.SharePoint.Client.CheckinType.MajorCheckIn);
+                            client.ExecuteQuery();
+                        }
+
+                        // Handle versioning (if necessary)
+                        if (uploadFile.Level == Microsoft.SharePoint.Client.FileLevel.Draft)
+                        {
+                            uploadFile.Publish("Publishing file after upload");
+                            client.ExecuteQuery();
+                        }
+
                         documentid = module + "_" + item["ID"] + "";
                         Helper.writeToFile("Uplaoded documentid=" + documentid, "UploadAttachments2.txt");
                         parameters = "document_id=" + Helper.EncryptNew(documentid);
@@ -282,6 +342,8 @@ namespace SharepointApp.Controllers
                             UnderlyingObjectType = Microsoft.SharePoint.Client.FileSystemObjectType.Folder,
                             LeafName = staffNo
                         };
+
+
                         Microsoft.SharePoint.Client.ListItem documentSet = documentLibrary.AddItem(newItem);
                         documentSet["ContentTypeId"] = documentSetContentType.Id.ToString();
 
@@ -299,13 +361,32 @@ namespace SharepointApp.Controllers
                     context.ExecuteQuery();
 
                     s = "6";
-                    Microsoft.SharePoint.Client.FileCreationInformation newFile = new Microsoft.SharePoint.Client.FileCreationInformation();
-                    newFile.Overwrite = true;
-                    newFile.Url = filename;
-                    newFile.Content = documentBytes;
-                    s = "7";
-                    Microsoft.SharePoint.Client.File uploadFile = documentSetFolder.Files.Add(newFile);
+                    /* Microsoft.SharePoint.Client.FileCreationInformation newFile = new Microsoft.SharePoint.Client.FileCreationInformation();
+                     newFile.Overwrite = true;
+                     newFile.Url = filename;
+                     newFile.Content = documentBytes;
+
+                     s = "7";
+                     Microsoft.SharePoint.Client.File uploadFile = documentSetFolder.Files.Add(newFile);
+                     Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;*/
+
+                    // Create MemoryStream from documentBytes
+                    using (System.IO.MemoryStream stream = new System.IO.MemoryStream(documentBytes))
+                    {
+                        string fileUrl = documentSetFolder.ServerRelativeUrl + "/" + filename;
+
+                        // Upload the file directly using SaveBinaryDirect
+                        Microsoft.SharePoint.Client.File.SaveBinaryDirect(context, fileUrl, stream, true); // true for overwriting the file
+                    }
+
+                    // Get the uploaded file to update its metadata
+                    Microsoft.SharePoint.Client.File uploadFile = context.Web.GetFileByServerRelativeUrl(documentSetFolder.ServerRelativeUrl + "/" + filename);
+                    context.Load(uploadFile);
+                    context.ExecuteQuery();
+
+                    // Update the metadata
                     Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;
+
                     item["BCNO"] = BCNO;
                     item["Document_x0020_Type"] = doc_type;
                     item.Update();
@@ -313,6 +394,19 @@ namespace SharepointApp.Controllers
                     context.Load(item, i => i["ID"]);
                     context.Load(uploadFile, f => f.ServerRelativeUrl);
                     context.ExecuteQuery();
+                    // Check if the file is checked out and check it in
+                    if (uploadFile.CheckOutType != Microsoft.SharePoint.Client.CheckOutType.None)
+                    {
+                        uploadFile.CheckIn("Checking in file after upload", Microsoft.SharePoint.Client.CheckinType.MajorCheckIn);
+                        context.ExecuteQuery();
+                    }
+
+                    // Handle versioning (if necessary)
+                    if (uploadFile.Level == Microsoft.SharePoint.Client.FileLevel.Draft)
+                    {
+                        uploadFile.Publish("Publishing file after upload");
+                        context.ExecuteQuery();
+                    }
                     documentid = module + "_" + item["ID"] + "";
                     flag = true;
                     parameters = "document_id=" + Helper.EncryptNew(documentid);
@@ -417,13 +511,31 @@ namespace SharepointApp.Controllers
                     context.ExecuteQuery();
 
                     s = "6";
-                    Microsoft.SharePoint.Client.FileCreationInformation newFile = new Microsoft.SharePoint.Client.FileCreationInformation();
-                    newFile.Overwrite = true;
-                    newFile.Url = filename;
-                    newFile.Content = documentBytes;
-                    s = "7";
-                    Microsoft.SharePoint.Client.File uploadFile = documentSetFolder.Files.Add(newFile);
+                    /* Microsoft.SharePoint.Client.FileCreationInformation newFile = new Microsoft.SharePoint.Client.FileCreationInformation();
+                     newFile.Overwrite = true;
+                     newFile.Url = filename;
+                     newFile.Content = documentBytes;
+                     s = "7";
+                     Microsoft.SharePoint.Client.File uploadFile = documentSetFolder.Files.Add(newFile);
+                     Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;*/
+
+                    // Create MemoryStream from documentBytes
+                    using (System.IO.MemoryStream stream = new System.IO.MemoryStream(documentBytes))
+                    {
+                        string fileUrl = documentSetFolder.ServerRelativeUrl + "/" + filename;
+
+                        // Upload the file directly using SaveBinaryDirect
+                        Microsoft.SharePoint.Client.File.SaveBinaryDirect(context, fileUrl, stream, true); // true for overwriting the file
+                    }
+
+                    // Get the uploaded file to update its metadata
+                    Microsoft.SharePoint.Client.File uploadFile = context.Web.GetFileByServerRelativeUrl(documentSetFolder.ServerRelativeUrl + "/" + filename);
+                    context.Load(uploadFile);
+                    context.ExecuteQuery();
+
+                    // Update the metadata
                     Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;
+
                     item["BCNO"] = BCNO;
                     item["Document_x0020_Type"] = doc_type;
                     item["Description0"] = details.Description + "";
@@ -433,6 +545,21 @@ namespace SharepointApp.Controllers
                     context.Load(item, i => i["ID"]);
                     context.Load(uploadFile, f => f.ServerRelativeUrl);
                     context.ExecuteQuery();
+
+                    // Check if the file is checked out and check it in
+                    if (uploadFile.CheckOutType != Microsoft.SharePoint.Client.CheckOutType.None)
+                    {
+                        uploadFile.CheckIn("Checking in file after upload", Microsoft.SharePoint.Client.CheckinType.MajorCheckIn);
+                        context.ExecuteQuery();
+                    }
+
+                    // Handle versioning (if necessary)
+                    if (uploadFile.Level == Microsoft.SharePoint.Client.FileLevel.Draft)
+                    {
+                        uploadFile.Publish("Publishing file after upload");
+                        context.ExecuteQuery();
+                    }
+
                     documentid = module + "_" + item["ID"] + "";
                     parameters = "document_id=" + Helper.EncryptNew(documentid);
                     //url = "https://jumuikapay.court.go.ke:92/EDMS/documentViewer.aspx?document_id=" + documentid + "&document_no=" + BCNO + "&module=" + module;
@@ -526,13 +653,31 @@ namespace SharepointApp.Controllers
                     context.ExecuteQuery();
 
                     s = "6";
-                    Microsoft.SharePoint.Client.FileCreationInformation newFile = new Microsoft.SharePoint.Client.FileCreationInformation();
-                    newFile.Overwrite = true;
-                    newFile.Url = filename;
-                    newFile.Content = documentBytes;
-                    s = "7";
-                    Microsoft.SharePoint.Client.File uploadFile = documentSetFolder.Files.Add(newFile);
+                    /* Microsoft.SharePoint.Client.FileCreationInformation newFile = new Microsoft.SharePoint.Client.FileCreationInformation();
+                     newFile.Overwrite = true;
+                     newFile.Url = filename;
+                     newFile.Content = documentBytes;
+                     s = "7";
+                     Microsoft.SharePoint.Client.File uploadFile = documentSetFolder.Files.Add(newFile);
+                     Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;*/
+
+                    // Create MemoryStream from documentBytes
+                    using (System.IO.MemoryStream stream = new System.IO.MemoryStream(documentBytes))
+                    {
+                        string fileUrl = documentSetFolder.ServerRelativeUrl + "/" + filename;
+
+                        // Upload the file directly using SaveBinaryDirect
+                        Microsoft.SharePoint.Client.File.SaveBinaryDirect(context, fileUrl, stream, true); // true for overwriting the file
+                    }
+
+                    // Get the uploaded file to update its metadata
+                    Microsoft.SharePoint.Client.File uploadFile = context.Web.GetFileByServerRelativeUrl(documentSetFolder.ServerRelativeUrl + "/" + filename);
+                    context.Load(uploadFile);
+                    context.ExecuteQuery();
+
+                    // Update the metadata
                     Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;
+
                     Helper.writeToFile(BCNO + "," + docsetname, "BCNO.txt");
                     item["BCNO"] = BCNO;
                     item["Document_x0020_Type"] = doc_type;
@@ -546,6 +691,21 @@ namespace SharepointApp.Controllers
                     context.Load(item, i => i["ID"]); s = "8_3";
                     context.Load(uploadFile, f => f.ServerRelativeUrl); s = "8_4";
                     context.ExecuteQuery(); s = "8_5";
+
+                    // Check if the file is checked out and check it in
+                    if (uploadFile.CheckOutType != Microsoft.SharePoint.Client.CheckOutType.None)
+                    {
+                        uploadFile.CheckIn("Checking in file after upload", Microsoft.SharePoint.Client.CheckinType.MajorCheckIn);
+                        context.ExecuteQuery();
+                    }
+
+                    // Handle versioning (if necessary)
+                    if (uploadFile.Level == Microsoft.SharePoint.Client.FileLevel.Draft)
+                    {
+                        uploadFile.Publish("Publishing file after upload");
+                        context.ExecuteQuery();
+                    }
+
                     documentid = module + "_" + item["ID"];
                     flag = true;
 
