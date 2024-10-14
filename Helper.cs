@@ -107,6 +107,8 @@ namespace SharepointApp
                 library = "E-Recruitment";
             if (module.Equals("FNC"))
                 library = "Finance";
+            if (module.Equals("PAYMENT_FILE"))
+                library = "Payment Files";
             return library;
         }
         public static void updateDocumentId(string library, string documentId)
