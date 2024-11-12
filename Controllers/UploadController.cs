@@ -41,6 +41,9 @@ namespace SharepointApp.Controllers
             string base64String = "";
             string url = "";
             string parameters = "";
+            string subject = "";
+            string refno = "";
+
             try
             {
                 base64String = details.FileBase64String;
@@ -79,7 +82,13 @@ namespace SharepointApp.Controllers
                 Helper.writeToFile("Null", "NulldocumentBytes.txt");
                 return InternalServerError();
             }
-            tableId = details.TableId;
+            try
+            {
+                tableId = details.TableId;
+            }
+            catch (Exception ex) { }
+            if (module.Equals("MEMO"))
+                tableId = "212";
             if (string.IsNullOrEmpty(tableId))
             {
                 return Ok(new
@@ -89,14 +98,24 @@ namespace SharepointApp.Controllers
                 });
             }
             Helper.writeToFile("Calling4 ", "Upload.txt");
-            doc_type = details.DocumentType.Trim().ToUpper();
-            filename = details.FileName;
+            try
+            {
+                doc_type = details.DocumentType.Trim().ToUpper();
+            }
+            catch (Exception ex) { }
+            try
+            {
+                filename = details.FileName;
+            }
+            catch (Exception ex) { }
             string extension = "";
             try
             {
                 document_no = details.DocumentNo.Trim();
             }
             catch (Exception ex) { }
+            if (module.Equals("MEMO"))
+                document_no = details.Ref_Id.Trim().ToUpper();
             Helper.writeToFile("Calling5 ", "Upload.txt");
             try { extension = System.IO.Path.GetExtension(filename); } catch (Exception ex) { }
             string newfilename = filename.Replace(extension, "");
@@ -649,7 +668,105 @@ namespace SharepointApp.Controllers
                     });
                 }
             }
+            if (module.Equals("MEMO"))
+            {
+                library = "Internal Memo";
+                try
+                {
+                    subject = details.Subject;
+                }
+                catch (Exception ex)
+                {
+                }
+                if (string.IsNullOrEmpty(subject))
+                {
+                    return Ok(new
+                    {
+                        status_code = 1,
+                        message = "subject is required!",
+                    });
+                }
+                try
+                {
+                    refno = details.Ref_No;
+                }
+                catch (Exception ex)
+                {
+                }
+                if (string.IsNullOrEmpty(refno))
+                {
+                    return Ok(new
+                    {
+                        status_code = 1,
+                        message = "ref_no is required!",
+                    });
+                }
+                try
+                {
+                    Helper.writeToFile(documentBytes.Length + "", "MEMO_FileDocBytes.txt");
+                    //  Helper.writeToFile(description + "," + filename + "," + documentBytes.Length + "," + document_number, "UploadAttachmentsParams.txt");
+                    using (Microsoft.SharePoint.Client.ClientContext client = new Microsoft.SharePoint.Client.ClientContext(SiteUrl))
+                    {
+                        var formLib = client.Web.Lists.GetByTitle(library);
+                        client.Load(formLib.RootFolder);
+                        client.ExecuteQuery();
 
+                        // Stream creation from documentBytes
+                        using (System.IO.MemoryStream stream = new System.IO.MemoryStream(documentBytes))
+                        {
+                            string fileUrl = formLib.RootFolder.ServerRelativeUrl + "/" + filename;
+                            Microsoft.SharePoint.Client.File.SaveBinaryDirect(client, fileUrl, stream, true); // true for overwriting the file
+                        }
+
+                        // Now get the uploaded file and update its metadata
+                        string fileRelativeUrl = formLib.RootFolder.ServerRelativeUrl + "/" + filename;
+                        Microsoft.SharePoint.Client.File uploadFile = client.Web.GetFileByServerRelativeUrl(fileRelativeUrl);
+                        client.Load(uploadFile);
+                        client.ExecuteQuery();
+
+
+                        Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;
+
+                        item["Subject"] = subject;
+                        item["Ref_Id"] = document_no.ToUpper();
+                        item["Ref_No"] = refno;
+                        item.Update();
+                        client.Load(uploadFile);
+                        client.Load(item, i => i["ID"]);
+                        client.ExecuteQuery();
+                        // Check if the file is checked out and check it in
+                        if (uploadFile.CheckOutType != Microsoft.SharePoint.Client.CheckOutType.None)
+                        {
+                            uploadFile.CheckIn("Checking in file after upload", Microsoft.SharePoint.Client.CheckinType.MajorCheckIn);
+                            client.ExecuteQuery();
+                        }
+
+                        // Handle versioning (if necessary)
+                        if (uploadFile.Level == Microsoft.SharePoint.Client.FileLevel.Draft)
+                        {
+                            uploadFile.Publish("Publishing file after upload");
+                            client.ExecuteQuery();
+                        }
+
+                        documentid = module + "_" + item["ID"] + "";
+                        Helper.writeToFile("Uplaoded documentid=" + documentid, "UploadAttachments2.txt");
+                        parameters = "document_id=" + Helper.EncryptNew(documentid);
+                        // url = "https://jumuikapay.court.go.ke:92/EDMS/documentViewer.aspx?document_id=" + documentid + "&document_no=" + BCNO + "&module=" + module;
+                        //Helper.writeToFile("url=" + url, "url.txt");
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Helper.writeToFile(ex.Message, "Payment_FileUploadErr.txt");
+                    return Ok(new
+                    {
+                        status_code = 1,
+                        message = ex.Message,
+                        document_id = "",
+                    });
+                }
+            }
             url = Doc_ViewUrl + parameters;
             //------------------------------Save View Link-------------------------------
             if (!string.IsNullOrEmpty(documentid))
@@ -801,7 +918,7 @@ namespace SharepointApp.Controllers
 
 
             if (!string.IsNullOrEmpty(documentid))
-                Helper.updateDocumentId(library, documentid);
+                Helper.updateDocumentId(library, documentid, module);
             //------------------------------Return Upload Status-------------------------------
             if (!string.IsNullOrEmpty(documentid))
             {

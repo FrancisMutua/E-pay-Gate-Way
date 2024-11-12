@@ -172,6 +172,7 @@
     <Compile Include="Controllers\RetrieveController.cs" />
     <Compile Include="Controllers\UploadAttachmentsController.cs" />
     <Compile Include="Controllers\UploadController.cs" />
+    <Compile Include="Controllers\UploadDocController.cs" />
     <Compile Include="Controllers\ValuesController.cs" />
     <Compile Include="CTS\ViewRVOrder.aspx.cs">
       <DependentUpon>ViewRVOrder.aspx</DependentUpon>

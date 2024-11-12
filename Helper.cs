@@ -85,6 +85,9 @@ namespace SharepointApp
             public string Employee_Last_Name { get; set; }
             public string document_id { get; set; }
             public string VendorNo { get; set; }
+            public string Subject { get; set; }
+            public string Ref_No { get; set; }
+            public string Ref_Id { get; set; }
         }
         public static string getLibraryname(string module)
         {
@@ -109,14 +112,16 @@ namespace SharepointApp
                 library = "Finance";
             if (module.Equals("PAYMENT_FILE"))
                 library = "Payment Files";
+            if (module.Equals("MEMO"))
+                library = "Internal Memo";
             return library;
         }
-        public static void updateDocumentId(string library, string documentId)
+        public static void updateDocumentId(string library, string documentId, string module,string siteurl="")
         {
             try
             {
-                int item_id = Convert.ToInt32((documentId.Split('_')[1] + "").Trim());
-                using (ClientContext clientContext = new ClientContext(Helper.siteurl))
+                int item_id = Convert.ToInt32((documentId.Replace(module + "_", "") + "").Trim());
+                using (ClientContext clientContext = new ClientContext(siteurl))
                 {
                     // Assume that the web site has a library named "Other Documents".
                     List formLib = clientContext.Web.Lists.GetByTitle(library);
@@ -189,7 +194,7 @@ namespace SharepointApp
                 }
             }
         }
-        public static void saveAttachment(string docno, string link, string document_id, string module, string FileName,string tableid)
+        public static void saveAttachment(string docno, string link, string document_id, string module, string FileName, string tableid)
         {
             try
             {
