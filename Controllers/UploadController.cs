@@ -18,24 +18,37 @@ namespace SharepointApp.Controllers
         string description = "";
         string Doc_ViewUrl = Helper.Doc_ViewUrl;
         string tableId = "";
+        string module = "";
+        string docNo = "";
+        bool savedInBC = false;
         // POST api/<controller>
         public async Task<IHttpActionResult> PostAsync([FromBody] MetaData details)
         {
-            Helper.writeToFile("Calling1 ", "Upload.txt");
-            string jsonData = "";
             try
             {
-                jsonData = Newtonsoft.Json.JsonConvert.SerializeObject(details);
-                Helper.writeToFile(jsonData, "UploadjsonData.txt");
+                document_no = details.DocumentNo.Trim();
+                docNo = document_no.Replace("/", "_").Replace("-", "_").Replace(" ", "_");
             }
             catch (Exception ex) { }
-            string module = "";
+
             try
             {
                 module = (details.Module + "").ToUpper();
                 Helper.writeToFile("module= " + module, "Upload.txt");
             }
             catch (Exception ex) { }
+            if (module.Equals("MEMO"))
+                document_no = details.Ref_Id.Trim().ToUpper();
+            Helper.writeToFile("Calling1 ", docNo + "_Upload.txt");
+            string jsonData = "";
+            try
+            {
+                jsonData = Newtonsoft.Json.JsonConvert.SerializeObject(details);
+                Helper.writeToFile(jsonData, docNo + "_UploadjsonData.txt");
+            }
+            catch (Exception ex) { }
+
+
             string documentid = ""; string BCNO = "";
             string doc_type = ""; string filename = "";
             string base64String = "";
@@ -52,7 +65,7 @@ namespace SharepointApp.Controllers
             {
                 Helper.writeToFile(ex.Message, "base64StringErr.txt");
             }
-            Helper.writeToFile("Calling2 ", "Upload.txt");
+            Helper.writeToFile("Calling2 ", docNo + "_Upload.txt");
             if (string.IsNullOrEmpty(base64String))
             {
                 return Ok(new
@@ -97,7 +110,7 @@ namespace SharepointApp.Controllers
                     message = "Table Id is required!",
                 });
             }
-            Helper.writeToFile("Calling4 ", "Upload.txt");
+            Helper.writeToFile("Calling4 ", docNo + "_Upload.txt");
             try
             {
                 doc_type = details.DocumentType.Trim().ToUpper();
@@ -109,20 +122,14 @@ namespace SharepointApp.Controllers
             }
             catch (Exception ex) { }
             string extension = "";
-            try
-            {
-                document_no = details.DocumentNo.Trim();
-            }
-            catch (Exception ex) { }
-            if (module.Equals("MEMO"))
-                document_no = details.Ref_Id.Trim().ToUpper();
-            Helper.writeToFile("Calling5 ", "Upload.txt");
+
+            Helper.writeToFile("Calling5 ", docNo + "_Upload.txt");
             try { extension = System.IO.Path.GetExtension(filename); } catch (Exception ex) { }
             string newfilename = filename.Replace(extension, "");
             filename = module + "_" + newfilename + "_" + document_no.Replace("/", "-").Replace("\\", "-") + "" + extension;
             description = details.Description;
             library = Helper.getLibraryname(module);
-            Helper.writeToFile("module=" + module + " library=" + library + ",ext=" + extension + ",docNo=" + document_no + ",filename=" + filename, "library1.txt");
+            Helper.writeToFile("module=" + module + " library=" + library + ",ext=" + extension + ",docNo=" + document_no + ",filename=" + filename, docNo + "_library1.txt");
             if (string.IsNullOrEmpty(extension))
             {
                 return Ok(new
@@ -151,7 +158,7 @@ namespace SharepointApp.Controllers
                     document_id = "",
                 });
             }
-            Helper.writeToFile("module=" + module + " library=" + library, "library2.txt");
+            Helper.writeToFile("module=" + module + " library=" + library, docNo + "_library2.txt");
             //------------------------------Begin Budget Management and Accounting-------------------------------
             if (module.Equals("BMA"))
             {
@@ -233,7 +240,7 @@ namespace SharepointApp.Controllers
                             doc_type = "AIES";
 
                         item["Document_x0020_Type"] = doc_type;
-                        BCNO = document_no;
+                        BCNO = document_no.Replace("/", "-");
                         item["Invoice_x0020_No"] = "n/a";
                         item["PV_x0020_No"] = "n/a";
                         item["Receipt_x0020_No"] = "n/a";
@@ -285,7 +292,7 @@ namespace SharepointApp.Controllers
                         }
 
                         documentid = module + "_" + item["ID"] + "";
-                        Helper.writeToFile("Uplaoded documentid=" + documentid, "UploadAttachments2.txt");
+                        Helper.writeToFile("Uplaoded documentid=" + documentid, docNo + "_UploadAttachments2.txt");
                         parameters = "document_id=" + Helper.EncryptNew(documentid);
                         // url = "https://jumuikapay.court.go.ke:92/EDMS/documentViewer.aspx?document_id=" + documentid + "&document_no=" + BCNO + "&module=" + module;
                         //Helper.writeToFile("url=" + url, "url.txt");
@@ -319,7 +326,7 @@ namespace SharepointApp.Controllers
                     string F_Name = details.Employee_First_Name;
                     string M_Name = details.Employee_Middle_Name;
                     string L_Name = details.Employee_Last_Name;
-                    BCNO = document_no;
+                    BCNO = document_no.Replace("/", "-");
 
 
                     //string fileToUpload = @"C:\StaffDocs\64372\General\C01529_CertOfGoodStanding.pdf";
@@ -406,7 +413,7 @@ namespace SharepointApp.Controllers
                     // Update the metadata
                     Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;
 
-                    item["BCNO"] = BCNO;
+                    item["BCNO"] = document_no;
                     item["Document_x0020_Type"] = doc_type;
                     item.Update();
                     context.Load(uploadFile);
@@ -452,7 +459,7 @@ namespace SharepointApp.Controllers
                 }
                 catch (Exception ex)
                 {
-                    Helper.writeToFile("Module=" + module + " s=" + s + " Err=" + ex.Message, "HRMDErr.txt");
+                    Helper.writeToFile("Module=" + module + " s=" + s + " Err=" + ex.Message, document_no + "_HRMDErr.txt");
                     return Ok(new
                     {
                         status_code = 1,
@@ -472,7 +479,7 @@ namespace SharepointApp.Controllers
                 try
                 {
                     bool flag = false;
-                    BCNO = document_no;
+                    BCNO = document_no.Replace("/", "-");
 
 
                     // Set up the client context
@@ -555,7 +562,7 @@ namespace SharepointApp.Controllers
                     // Update the metadata
                     Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;
 
-                    item["BCNO"] = BCNO;
+                    item["BCNO"] = document_no;
                     item["Document_x0020_Type"] = doc_type;
                     item["Description0"] = details.Description + "";
                     s = "8";
@@ -580,6 +587,7 @@ namespace SharepointApp.Controllers
                     }
 
                     documentid = module + "_" + item["ID"] + "";
+                    Helper.writeToFile("Uplaoded documentid=" + documentid, docNo + "_UploadAttachments2.txt");
                     parameters = "document_id=" + Helper.EncryptNew(documentid);
                     //url = "https://jumuikapay.court.go.ke:92/EDMS/documentViewer.aspx?document_id=" + documentid + "&document_no=" + BCNO + "&module=" + module;
                     flag = true;
@@ -590,6 +598,7 @@ namespace SharepointApp.Controllers
                 }
                 catch (Exception ex)
                 {
+                    Helper.writeToFile(ex.Message, docNo + "_" + module + "ERR.txt");
                     return Ok(new
                     {
                         status_code = 1,
@@ -770,7 +779,7 @@ namespace SharepointApp.Controllers
             url = Doc_ViewUrl + parameters;
             //------------------------------Save View Link-------------------------------
             if (!string.IsNullOrEmpty(documentid))
-                try { Helper.saveAttachment(BCNO, url, documentid, library, filename, tableId); } catch (Exception ex) { Helper.writeToFile(ex.Message, module + "_saveAttachment.txt"); }
+                try { savedInBC = Helper.saveAttachment(document_no, url, documentid, library, filename, tableId); } catch (Exception ex) { Helper.writeToFile(ex.Message, docNo + "_saveAttachmentErr.txt"); }
 
             if (module.Equals("EPM") || module.Equals("ERM"))//E-Procurement
             {
@@ -898,7 +907,7 @@ namespace SharepointApp.Controllers
                     parameters = "document_id=" + Helper.EncryptNew(documentid);
                     url = Doc_ViewUrl + parameters;
                     if (!string.IsNullOrEmpty(documentid))
-                        try { Helper.saveAttachment(BCNO, url, documentid, description, details.VendorNo, tableId); } catch (Exception ex) { Helper.writeToFile(ex.Message, module + "_saveAttachment.txt"); }
+                        try { savedInBC = Helper.saveAttachment(document_no, url, documentid, description, details.VendorNo, tableId); } catch (Exception ex) { Helper.writeToFile(ex.Message, docNo + "_saveAttachmentErr.txt"); }
 
                     //Console.WriteLine("Uploaded file: " + filePath);
                     s = "9";
@@ -920,14 +929,28 @@ namespace SharepointApp.Controllers
             if (!string.IsNullOrEmpty(documentid))
                 Helper.updateDocumentId(library, documentid, module);
             //------------------------------Return Upload Status-------------------------------
+            Helper.writeToFile(savedInBC + "", docNo + "_savedInBC.txt");
             if (!string.IsNullOrEmpty(documentid))
             {
-                return Ok(new
+                if (savedInBC)
                 {
-                    status_code = 0,
-                    message = "upload successfull",
-                    document_id = documentid,
-                });
+                    return Ok(new
+                    {
+                        status_code = 0,
+                        message = "upload successfull",
+                        document_id = documentid,
+                    });
+                }
+                else
+                {
+
+                    return Ok(new
+                    {
+                        status_code = 1,
+                        message = "Saving document link in BC failed!",
+                        document_id = documentid,
+                    });
+                }
             }
             else
             {

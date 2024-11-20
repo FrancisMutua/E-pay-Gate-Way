@@ -69,7 +69,7 @@ namespace SharepointApp.Controllers
                  });
              }*/
             //------------------------------Begin Query Data-------------------------------
-            Helper.writeToFile(document_id, "document_id.txt");
+            Helper.writeToFile(document_id, module+"_document_id.txt");
 
             try
             {
@@ -97,7 +97,7 @@ namespace SharepointApp.Controllers
                     }
                 }
                 library = Helper.getLibraryname(module);
-                Helper.writeToFile(id + "," + module + "," + library, "FileID.txt");
+                Helper.writeToFile(id + "," + module + "," + library, module+"_FileID.txt");
                 if (id > 0)
                 {
                     using (ClientContext clientContext = new ClientContext(SiteUrl))

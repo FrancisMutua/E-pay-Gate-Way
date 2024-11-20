@@ -156,7 +156,7 @@ namespace SharepointApp.Controllers
             //------------------------------Begin Budget Management and Accounting-------------------------------
             if (module.Equals("BMA"))
             {
-                library = "Budget Management & Accounts";
+                library = "Budget Management and Accounting";
                 try
                 {
                     Helper.writeToFile(documentBytes.Length + "", "BMADocBytes.txt");
@@ -298,7 +298,7 @@ namespace SharepointApp.Controllers
                     string M_Name = details.Employee_Middle_Name;
                     string L_Name = details.Employee_Last_Name;
                     BCNO = document_no;
-
+                    Helper.writeToFile(staffNo + "," + F_Name + "," + M_Name + "," + L_Name + "," + BCNO + "," + doc_type, "HRMD_Params.txt");
 
                     //string fileToUpload = @"C:\StaffDocs\64372\General\C01529_CertOfGoodStanding.pdf";
 
@@ -343,7 +343,7 @@ namespace SharepointApp.Controllers
 
                         Microsoft.SharePoint.Client.ListItem documentSet = documentLibrary.AddItem(newItem);
                         s = "4_3";
-                        documentSet["ContentTypeId"] = contentTypeId;// documentSetContentType.Id.ToString();
+                        documentSet["ContentTypeId"] = documentSetContentType.Id.ToString();
                         s = "4_4";
                         // Add metadata
                         documentSet["Employee_x0020_No"] = staffNo;
@@ -368,35 +368,43 @@ namespace SharepointApp.Controllers
                         // Upload the file directly using SaveBinaryDirect
                         Microsoft.SharePoint.Client.File.SaveBinaryDirect(context, fileUrl, stream, true); // true for overwriting the file
                     }
-
+                    s = "7";
                     // Get the uploaded file to update its metadata
                     Microsoft.SharePoint.Client.File uploadFile = context.Web.GetFileByServerRelativeUrl(documentSetFolder.ServerRelativeUrl + "/" + filename);
                     context.Load(uploadFile);
                     context.ExecuteQuery();
-
+                    s = "8";
                     // Update the metadata
                     Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;
-
+                    s = "9";
                     item["BCNO"] = BCNO;
                     item["Document_x0020_Type"] = doc_type;
-                    item.Update();
+                    item["DocumentSetDescription"] = "n/a";
+                    item["DocumentId"] = "n/a";
+                    item["Employee_Status"] = "Active";
+                    item["File_x0020_Category"] = "GENERAL";
+                    item["FolioNo"] = "1";
+                    item["JobTitle"] = "n/a";
+                    item["Vehicle_x0020_Registration_x0020_No"] = "n/a";
+                    item.Update(); s = "10";
                     context.Load(uploadFile);
                     context.Load(item, i => i["ID"]);
                     context.Load(uploadFile, f => f.ServerRelativeUrl);
-                    context.ExecuteQuery();
+                    context.ExecuteQuery(); s = "11";
                     // Check if the file is checked out and check it in
                     if (uploadFile.CheckOutType != Microsoft.SharePoint.Client.CheckOutType.None)
                     {
                         uploadFile.CheckIn("Checking in file after upload", Microsoft.SharePoint.Client.CheckinType.MajorCheckIn);
                         context.ExecuteQuery();
                     }
-
+                    s = "12";
                     // Handle versioning (if necessary)
                     if (uploadFile.Level == Microsoft.SharePoint.Client.FileLevel.Draft)
                     {
                         uploadFile.Publish("Publishing file after upload");
                         context.ExecuteQuery();
                     }
+                    s = "13";
                     documentid = module + "_" + item["ID"] + "";
                     flag = true;
                     parameters = "document_id=" + Helper.EncryptNew(documentid);
@@ -482,6 +490,11 @@ namespace SharepointApp.Controllers
                             UnderlyingObjectType = Microsoft.SharePoint.Client.FileSystemObjectType.Folder,
                             LeafName = BCNO
                         };
+                        try
+                        {
+                            Helper.writeToFile(documentSetContentType.Id.ToString(), "documentSetContentType.txt");
+                        }
+                        catch (Exception ex) { }
                         s = "4_1";
                         Microsoft.SharePoint.Client.ListItem documentSet = documentLibrary.AddItem(newItem);
                         documentSet["ContentTypeId"] = contentTypeId;// documentSetContentType.Id.ToString();

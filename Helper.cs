@@ -116,11 +116,13 @@ namespace SharepointApp
                 library = "Internal Memo";
             return library;
         }
-        public static void updateDocumentId(string library, string documentId, string module,string siteurl="")
+        public static void updateDocumentId(string library, string documentId, string module, string siteurl = "")
         {
             try
             {
+                writeToFile(library + "," + documentId + "," + module, module + "_updateDocumentId1.txt");
                 int item_id = Convert.ToInt32((documentId.Replace(module + "_", "") + "").Trim());
+                writeToFile(item_id + "", module + "_updateDocumentId2.txt");
                 using (ClientContext clientContext = new ClientContext(siteurl))
                 {
                     // Assume that the web site has a library named "Other Documents".
@@ -194,11 +196,13 @@ namespace SharepointApp
                 }
             }
         }
-        public static void saveAttachment(string docno, string link, string document_id, string module, string FileName, string tableid)
+        public static bool saveAttachment(string docno, string link, string document_id, string module, string FileName, string tableid)
         {
+            bool savedInBC = false;
             try
             {
-                Helper.writeToFile(docno + "," + link + "," + document_id + "," + module + "," + FileName, "saveAttachment.txt");
+                
+                Helper.writeToFile(docno + "," + link + "," + document_id + "," + module + "," + FileName, docno.Replace("/","_").Replace("-","_").Replace(" ","_")+"_saveAttachment.txt");
                 /*Attachments.Attachments card = new Attachments.Attachments();
                 Attachments.Attachments_Service svc = new Attachments.Attachments_Service();
                 svc.Url = baseurl + "Page/Attachments";
@@ -213,12 +217,14 @@ namespace SharepointApp
                 svc.Url = baseurl + "Codeunit/OutwardPayment";
                 svc.UseDefaultCredentials = true;
                 string mess = svc.InsertDocDBMS(docno, link, module, FileName, document_id, tableid);
-                Helper.writeToFile(mess, "InsertDocDBMS.txt");
+                Helper.writeToFile(mess, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_") + "_InsertDocDBMS.txt");
+                savedInBC = true;
             }
             catch (Exception ex)
             {
-                Helper.writeToFile(ex.Message, docno + "_saveAttachmentErr.txt");
+                Helper.writeToFile(ex.Message, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_")  + "_saveAttachmentErr.txt");
             }
+            return savedInBC;
         }
 
         public static string Encrypt(string toEncrypt, bool useHashing)
@@ -409,7 +415,7 @@ namespace SharepointApp
             }
             return fileType;
         }
-        public static void writeToFile(String content, String filename = "data.txt")
+        /*public static void writeToFile(String content, String filename = "data.txt")
         {
             string FileLocation = "C:\\SPLogs\\" + filename;
             string text = "";
@@ -421,6 +427,35 @@ namespace SharepointApp
                 w.Close();
             }
             catch (Exception ex) { }
+        }*/
+        public static void writeToFile(String content, String filename)
+        {
+            try
+            {
+                DateTime currentDate = DateTime.Now.Date;
+                // Create a log file name based on the current date
+                string SubFolder = $"Log_{currentDate:yyyy-MM-dd}";
+                string folderPath = "C:\\SPLogs\\" + SubFolder; // Specify the subfolder name
+                string filePath = Path.Combine(folderPath, filename);
+
+                // Check if the directory exists, and create it if it doesn't
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
+
+                using (StreamWriter w = new StreamWriter(filePath))
+                {
+                    string v = content + " Time is " + DateTime.Now;
+                    w.Write(v);
+                }
+            }
+            catch (Exception ex)
+            {
+                // Handle the exception as needed
+                Console.WriteLine($"An error occurred: {ex.Message}");
+            }
+
         }
     }
 }
