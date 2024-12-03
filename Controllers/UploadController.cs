@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,8 +44,12 @@ namespace SharepointApp.Controllers
             string jsonData = "";
             try
             {
-                jsonData = Newtonsoft.Json.JsonConvert.SerializeObject(details);
-                Helper.writeToFile(jsonData, docNo + "_UploadjsonData.txt");
+                jsonData = JsonConvert.SerializeObject(details);
+                dynamic payload = JsonConvert.DeserializeObject(jsonData);
+                payload.FileBase64String = "";
+                // Serialize back to JSON string
+                string updatedJsonPayload = JsonConvert.SerializeObject(payload, Formatting.None);
+                Helper.writeToFile(updatedJsonPayload, docNo + "_UploadjsonData.txt");
             }
             catch (Exception ex) { }
 

@@ -26,6 +26,7 @@ namespace SharepointApp.Controllers
             try
             {
                 jsonData = Newtonsoft.Json.JsonConvert.SerializeObject(details);
+
                 Helper.writeToFile(jsonData, "UploadjsonData.txt");
             }
             catch (Exception ex) { }

@@ -128,7 +128,7 @@ namespace SharepointApp.Controllers
                                 byte[] fileBytes = memoryStream.ToArray();
                                 base64String = Convert.ToBase64String(fileBytes);
                             }
-                            Helper.writeToFile(base64String, "base64String.txt");
+                            //Helper.writeToFile(base64String, "base64String.txt");
                         }
                     }
                 }
@@ -188,7 +188,7 @@ namespace SharepointApp.Controllers
                                     byte[] fileBytes = memoryStream.ToArray();
                                     base64String = Convert.ToBase64String(fileBytes);
                                 }
-                                Helper.writeToFile(base64String, "base64String.txt");
+                               // Helper.writeToFile(base64String, "base64String.txt");
                             }
                         }
                     }
@@ -334,7 +334,7 @@ namespace SharepointApp.Controllers
                                 byte[] fileBytes = memoryStream.ToArray();
                                 base64String = Convert.ToBase64String(fileBytes);
                             }
-                            Helper.writeToFile(base64String, "base64String.txt");
+                           // Helper.writeToFile(base64String, "base64String.txt");
                         }
                     }
                 }
@@ -394,7 +394,7 @@ namespace SharepointApp.Controllers
                                     byte[] fileBytes = memoryStream.ToArray();
                                     base64String = Convert.ToBase64String(fileBytes);
                                 }
-                                Helper.writeToFile(base64String, "base64String.txt");
+                               // Helper.writeToFile(base64String, "base64String.txt");
                             }
                         }
                     }

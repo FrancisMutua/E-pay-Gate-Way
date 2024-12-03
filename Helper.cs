@@ -435,7 +435,7 @@ namespace SharepointApp
                 DateTime currentDate = DateTime.Now.Date;
                 // Create a log file name based on the current date
                 string SubFolder = $"Log_{currentDate:yyyy-MM-dd}";
-                string folderPath = "C:\\SPLogs\\" + SubFolder; // Specify the subfolder name
+                string folderPath = "E:\\SPLogs\\" + SubFolder; // Specify the subfolder name
                 string filePath = Path.Combine(folderPath, filename);
 
                 // Check if the directory exists, and create it if it doesn't
