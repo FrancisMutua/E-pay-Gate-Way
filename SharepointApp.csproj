@@ -337,10 +337,10 @@
     <WebReferences Include="Web References\" />
   </ItemGroup>
   <ItemGroup>
-    <WebReferenceUrl Include="http://10.200.5.184:7047/Jumuika/WS/THE%2520JUDICIARY-PAYROLL/Codeunit/OutwardPayment">
+    <WebReferenceUrl Include="http://erptest2.court.go.ke:9047/Jumuika/WS/Judiciary/Codeunit/OutwardPayment">
       <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\OutwardPayments\</RelPath>
-      <UpdateFromURL>http://10.200.5.184:7047/Jumuika/WS/THE%2520JUDICIARY-PAYROLL/Codeunit/OutwardPayment</UpdateFromURL>
+      <UpdateFromURL>http://erptest2.court.go.ke:9047/Jumuika/WS/Judiciary/Codeunit/OutwardPayment</UpdateFromURL>
       <ServiceLocationURL>
       </ServiceLocationURL>
       <CachedDynamicPropName>

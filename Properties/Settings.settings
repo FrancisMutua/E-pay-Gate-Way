@@ -6,7 +6,7 @@
       <Value Profile="(Default)">http://greencom-erp:3053/Judiciary/WS/Judiciary%20Test/Page/Attachments</Value>
     </Setting>
     <Setting Name="SharepointApp_OutwardPayments_OutwardPayment" Type="(Web Service URL)" Scope="Application">
-      <Value Profile="(Default)">http://10.200.5.184:7047/Jumuika/WS/THE%20JUDICIARY-PAYROLL/Codeunit/OutwardPayment</Value>
+      <Value Profile="(Default)">http://erptest2.court.go.ke:9047/Jumuika/WS/Judiciary/Codeunit/OutwardPayment</Value>
     </Setting>
   </Settings>
 </SettingsFile>

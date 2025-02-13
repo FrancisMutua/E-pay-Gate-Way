@@ -29,15 +29,53 @@ namespace SharepointApp.OutwardPayments {
     [System.Web.Services.WebServiceBindingAttribute(Name="OutwardPayment_Binding", Namespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment")]
     public partial class OutwardPayment : System.Web.Services.Protocols.SoapHttpClientProtocol {
         
+        private System.Threading.SendOrPostCallback CheckIfWorkingHoursOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback DetermineIfIsNonWorkingOperationCompleted;
+        
         private System.Threading.SendOrPostCallback GetAccessTokenOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetDefaultClaimsPaymodeOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetDefaultPayModeOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetFinancialStatementOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetNextEntryNoOperationCompleted;
         
+        private System.Threading.SendOrPostCallback GetNextKRAEntryNoOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetNextLogEntryNoOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetTimeToSendOperationCompleted;
+        
         private System.Threading.SendOrPostCallback InsertDocDBMSOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback LogErrorOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback LogInfoOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback ModifyDocDBMSOperationCompleted;
         
         private System.Threading.SendOrPostCallback OutPaymentBufferOperationCompleted;
         
-        private System.Threading.SendOrPostCallback convertDocToBase64OperationCompleted;
+        private System.Threading.SendOrPostCallback QueryTransactionOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback getDocBase64OperationCompleted;
+        
+        private System.Threading.SendOrPostCallback getPayeeBankNameOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback getUrlsOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback insertSMSDetailsOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback isApproverLocationValidOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback isEFTLineValidOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback markSendPaymentSMSOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback validateBankAccountOperationCompleted;
         
         private bool useDefaultCredentialsSetExplicitly;
         
@@ -78,19 +116,135 @@ namespace SharepointApp.OutwardPayments {
         }
         
         /// <remarks/>
+        public event CheckIfWorkingHoursCompletedEventHandler CheckIfWorkingHoursCompleted;
+        
+        /// <remarks/>
+        public event DetermineIfIsNonWorkingCompletedEventHandler DetermineIfIsNonWorkingCompleted;
+        
+        /// <remarks/>
         public event GetAccessTokenCompletedEventHandler GetAccessTokenCompleted;
+        
+        /// <remarks/>
+        public event GetDefaultClaimsPaymodeCompletedEventHandler GetDefaultClaimsPaymodeCompleted;
+        
+        /// <remarks/>
+        public event GetDefaultPayModeCompletedEventHandler GetDefaultPayModeCompleted;
+        
+        /// <remarks/>
+        public event GetFinancialStatementCompletedEventHandler GetFinancialStatementCompleted;
         
         /// <remarks/>
         public event GetNextEntryNoCompletedEventHandler GetNextEntryNoCompleted;
         
         /// <remarks/>
+        public event GetNextKRAEntryNoCompletedEventHandler GetNextKRAEntryNoCompleted;
+        
+        /// <remarks/>
+        public event GetNextLogEntryNoCompletedEventHandler GetNextLogEntryNoCompleted;
+        
+        /// <remarks/>
+        public event GetTimeToSendCompletedEventHandler GetTimeToSendCompleted;
+        
+        /// <remarks/>
         public event InsertDocDBMSCompletedEventHandler InsertDocDBMSCompleted;
+        
+        /// <remarks/>
+        public event LogErrorCompletedEventHandler LogErrorCompleted;
+        
+        /// <remarks/>
+        public event LogInfoCompletedEventHandler LogInfoCompleted;
+        
+        /// <remarks/>
+        public event ModifyDocDBMSCompletedEventHandler ModifyDocDBMSCompleted;
         
         /// <remarks/>
         public event OutPaymentBufferCompletedEventHandler OutPaymentBufferCompleted;
         
         /// <remarks/>
-        public event convertDocToBase64CompletedEventHandler convertDocToBase64Completed;
+        public event QueryTransactionCompletedEventHandler QueryTransactionCompleted;
+        
+        /// <remarks/>
+        public event getDocBase64CompletedEventHandler getDocBase64Completed;
+        
+        /// <remarks/>
+        public event getPayeeBankNameCompletedEventHandler getPayeeBankNameCompleted;
+        
+        /// <remarks/>
+        public event getUrlsCompletedEventHandler getUrlsCompleted;
+        
+        /// <remarks/>
+        public event insertSMSDetailsCompletedEventHandler insertSMSDetailsCompleted;
+        
+        /// <remarks/>
+        public event isApproverLocationValidCompletedEventHandler isApproverLocationValidCompleted;
+        
+        /// <remarks/>
+        public event isEFTLineValidCompletedEventHandler isEFTLineValidCompleted;
+        
+        /// <remarks/>
+        public event markSendPaymentSMSCompletedEventHandler markSendPaymentSMSCompleted;
+        
+        /// <remarks/>
+        public event validateBankAccountCompletedEventHandler validateBankAccountCompleted;
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:CheckIfWorkingHours", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="CheckIfWorkingHours_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public bool CheckIfWorkingHours() {
+            object[] results = this.Invoke("CheckIfWorkingHours", new object[0]);
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void CheckIfWorkingHoursAsync() {
+            this.CheckIfWorkingHoursAsync(null);
+        }
+        
+        /// <remarks/>
+        public void CheckIfWorkingHoursAsync(object userState) {
+            if ((this.CheckIfWorkingHoursOperationCompleted == null)) {
+                this.CheckIfWorkingHoursOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCheckIfWorkingHoursOperationCompleted);
+            }
+            this.InvokeAsync("CheckIfWorkingHours", new object[0], this.CheckIfWorkingHoursOperationCompleted, userState);
+        }
+        
+        private void OnCheckIfWorkingHoursOperationCompleted(object arg) {
+            if ((this.CheckIfWorkingHoursCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.CheckIfWorkingHoursCompleted(this, new CheckIfWorkingHoursCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:DetermineIfIsNonWorking", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="DetermineIfIsNonWorking_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public bool DetermineIfIsNonWorking([System.Xml.Serialization.XmlElementAttribute(DataType="date")] ref System.DateTime bcDate) {
+            object[] results = this.Invoke("DetermineIfIsNonWorking", new object[] {
+                        bcDate});
+            bcDate = ((System.DateTime)(results[1]));
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void DetermineIfIsNonWorkingAsync(System.DateTime bcDate) {
+            this.DetermineIfIsNonWorkingAsync(bcDate, null);
+        }
+        
+        /// <remarks/>
+        public void DetermineIfIsNonWorkingAsync(System.DateTime bcDate, object userState) {
+            if ((this.DetermineIfIsNonWorkingOperationCompleted == null)) {
+                this.DetermineIfIsNonWorkingOperationCompleted = new System.Threading.SendOrPostCallback(this.OnDetermineIfIsNonWorkingOperationCompleted);
+            }
+            this.InvokeAsync("DetermineIfIsNonWorking", new object[] {
+                        bcDate}, this.DetermineIfIsNonWorkingOperationCompleted, userState);
+        }
+        
+        private void OnDetermineIfIsNonWorkingOperationCompleted(object arg) {
+            if ((this.DetermineIfIsNonWorkingCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.DetermineIfIsNonWorkingCompleted(this, new DetermineIfIsNonWorkingCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetAccessToken", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="GetAccessToken_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
@@ -121,6 +275,100 @@ namespace SharepointApp.OutwardPayments {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetDefaultClaimsPaymode", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="GetDefaultClaimsPaymode_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public string GetDefaultClaimsPaymode(string bankCode, decimal amount) {
+            object[] results = this.Invoke("GetDefaultClaimsPaymode", new object[] {
+                        bankCode,
+                        amount});
+            return ((string)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetDefaultClaimsPaymodeAsync(string bankCode, decimal amount) {
+            this.GetDefaultClaimsPaymodeAsync(bankCode, amount, null);
+        }
+        
+        /// <remarks/>
+        public void GetDefaultClaimsPaymodeAsync(string bankCode, decimal amount, object userState) {
+            if ((this.GetDefaultClaimsPaymodeOperationCompleted == null)) {
+                this.GetDefaultClaimsPaymodeOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetDefaultClaimsPaymodeOperationCompleted);
+            }
+            this.InvokeAsync("GetDefaultClaimsPaymode", new object[] {
+                        bankCode,
+                        amount}, this.GetDefaultClaimsPaymodeOperationCompleted, userState);
+        }
+        
+        private void OnGetDefaultClaimsPaymodeOperationCompleted(object arg) {
+            if ((this.GetDefaultClaimsPaymodeCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetDefaultClaimsPaymodeCompleted(this, new GetDefaultClaimsPaymodeCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetDefaultPayMode", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="GetDefaultPayMode_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public string GetDefaultPayMode() {
+            object[] results = this.Invoke("GetDefaultPayMode", new object[0]);
+            return ((string)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetDefaultPayModeAsync() {
+            this.GetDefaultPayModeAsync(null);
+        }
+        
+        /// <remarks/>
+        public void GetDefaultPayModeAsync(object userState) {
+            if ((this.GetDefaultPayModeOperationCompleted == null)) {
+                this.GetDefaultPayModeOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetDefaultPayModeOperationCompleted);
+            }
+            this.InvokeAsync("GetDefaultPayMode", new object[0], this.GetDefaultPayModeOperationCompleted, userState);
+        }
+        
+        private void OnGetDefaultPayModeOperationCompleted(object arg) {
+            if ((this.GetDefaultPayModeCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetDefaultPayModeCompleted(this, new GetDefaultPayModeCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetFinancialStatement", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="GetFinancialStatement_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public bool GetFinancialStatement(string date, string accountNumber, string companyCode) {
+            object[] results = this.Invoke("GetFinancialStatement", new object[] {
+                        date,
+                        accountNumber,
+                        companyCode});
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetFinancialStatementAsync(string date, string accountNumber, string companyCode) {
+            this.GetFinancialStatementAsync(date, accountNumber, companyCode, null);
+        }
+        
+        /// <remarks/>
+        public void GetFinancialStatementAsync(string date, string accountNumber, string companyCode, object userState) {
+            if ((this.GetFinancialStatementOperationCompleted == null)) {
+                this.GetFinancialStatementOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetFinancialStatementOperationCompleted);
+            }
+            this.InvokeAsync("GetFinancialStatement", new object[] {
+                        date,
+                        accountNumber,
+                        companyCode}, this.GetFinancialStatementOperationCompleted, userState);
+        }
+        
+        private void OnGetFinancialStatementOperationCompleted(object arg) {
+            if ((this.GetFinancialStatementCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetFinancialStatementCompleted(this, new GetFinancialStatementCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetNextEntryNo", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="GetNextEntryNo_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
         public int GetNextEntryNo() {
@@ -145,6 +393,92 @@ namespace SharepointApp.OutwardPayments {
             if ((this.GetNextEntryNoCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.GetNextEntryNoCompleted(this, new GetNextEntryNoCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetNextKRAEntryNo", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="GetNextKRAEntryNo_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public int GetNextKRAEntryNo() {
+            object[] results = this.Invoke("GetNextKRAEntryNo", new object[0]);
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetNextKRAEntryNoAsync() {
+            this.GetNextKRAEntryNoAsync(null);
+        }
+        
+        /// <remarks/>
+        public void GetNextKRAEntryNoAsync(object userState) {
+            if ((this.GetNextKRAEntryNoOperationCompleted == null)) {
+                this.GetNextKRAEntryNoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetNextKRAEntryNoOperationCompleted);
+            }
+            this.InvokeAsync("GetNextKRAEntryNo", new object[0], this.GetNextKRAEntryNoOperationCompleted, userState);
+        }
+        
+        private void OnGetNextKRAEntryNoOperationCompleted(object arg) {
+            if ((this.GetNextKRAEntryNoCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetNextKRAEntryNoCompleted(this, new GetNextKRAEntryNoCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetNextLogEntryNo", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="GetNextLogEntryNo_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public int GetNextLogEntryNo() {
+            object[] results = this.Invoke("GetNextLogEntryNo", new object[0]);
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetNextLogEntryNoAsync() {
+            this.GetNextLogEntryNoAsync(null);
+        }
+        
+        /// <remarks/>
+        public void GetNextLogEntryNoAsync(object userState) {
+            if ((this.GetNextLogEntryNoOperationCompleted == null)) {
+                this.GetNextLogEntryNoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetNextLogEntryNoOperationCompleted);
+            }
+            this.InvokeAsync("GetNextLogEntryNo", new object[0], this.GetNextLogEntryNoOperationCompleted, userState);
+        }
+        
+        private void OnGetNextLogEntryNoOperationCompleted(object arg) {
+            if ((this.GetNextLogEntryNoCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetNextLogEntryNoCompleted(this, new GetNextLogEntryNoCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetTimeToSend", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="GetTimeToSend_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public System.DateTime GetTimeToSend(decimal amount) {
+            object[] results = this.Invoke("GetTimeToSend", new object[] {
+                        amount});
+            return ((System.DateTime)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetTimeToSendAsync(decimal amount) {
+            this.GetTimeToSendAsync(amount, null);
+        }
+        
+        /// <remarks/>
+        public void GetTimeToSendAsync(decimal amount, object userState) {
+            if ((this.GetTimeToSendOperationCompleted == null)) {
+                this.GetTimeToSendOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetTimeToSendOperationCompleted);
+            }
+            this.InvokeAsync("GetTimeToSend", new object[] {
+                        amount}, this.GetTimeToSendOperationCompleted, userState);
+        }
+        
+        private void OnGetTimeToSendOperationCompleted(object arg) {
+            if ((this.GetTimeToSendCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetTimeToSendCompleted(this, new GetTimeToSendCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -189,6 +523,98 @@ namespace SharepointApp.OutwardPayments {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:LogError", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="LogError_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public void LogError(string errorMessage) {
+            this.Invoke("LogError", new object[] {
+                        errorMessage});
+        }
+        
+        /// <remarks/>
+        public void LogErrorAsync(string errorMessage) {
+            this.LogErrorAsync(errorMessage, null);
+        }
+        
+        /// <remarks/>
+        public void LogErrorAsync(string errorMessage, object userState) {
+            if ((this.LogErrorOperationCompleted == null)) {
+                this.LogErrorOperationCompleted = new System.Threading.SendOrPostCallback(this.OnLogErrorOperationCompleted);
+            }
+            this.InvokeAsync("LogError", new object[] {
+                        errorMessage}, this.LogErrorOperationCompleted, userState);
+        }
+        
+        private void OnLogErrorOperationCompleted(object arg) {
+            if ((this.LogErrorCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.LogErrorCompleted(this, new System.ComponentModel.AsyncCompletedEventArgs(invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:LogInfo", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="LogInfo_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public void LogInfo(string message) {
+            this.Invoke("LogInfo", new object[] {
+                        message});
+        }
+        
+        /// <remarks/>
+        public void LogInfoAsync(string message) {
+            this.LogInfoAsync(message, null);
+        }
+        
+        /// <remarks/>
+        public void LogInfoAsync(string message, object userState) {
+            if ((this.LogInfoOperationCompleted == null)) {
+                this.LogInfoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnLogInfoOperationCompleted);
+            }
+            this.InvokeAsync("LogInfo", new object[] {
+                        message}, this.LogInfoOperationCompleted, userState);
+        }
+        
+        private void OnLogInfoOperationCompleted(object arg) {
+            if ((this.LogInfoCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.LogInfoCompleted(this, new System.ComponentModel.AsyncCompletedEventArgs(invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:ModifyDocDBMS", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="ModifyDocDBMS_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public string ModifyDocDBMS(int lineNo, string link, string fileName, string module) {
+            object[] results = this.Invoke("ModifyDocDBMS", new object[] {
+                        lineNo,
+                        link,
+                        fileName,
+                        module});
+            return ((string)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void ModifyDocDBMSAsync(int lineNo, string link, string fileName, string module) {
+            this.ModifyDocDBMSAsync(lineNo, link, fileName, module, null);
+        }
+        
+        /// <remarks/>
+        public void ModifyDocDBMSAsync(int lineNo, string link, string fileName, string module, object userState) {
+            if ((this.ModifyDocDBMSOperationCompleted == null)) {
+                this.ModifyDocDBMSOperationCompleted = new System.Threading.SendOrPostCallback(this.OnModifyDocDBMSOperationCompleted);
+            }
+            this.InvokeAsync("ModifyDocDBMS", new object[] {
+                        lineNo,
+                        link,
+                        fileName,
+                        module}, this.ModifyDocDBMSOperationCompleted, userState);
+        }
+        
+        private void OnModifyDocDBMSOperationCompleted(object arg) {
+            if ((this.ModifyDocDBMSCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.ModifyDocDBMSCompleted(this, new ModifyDocDBMSCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:OutPaymentBuffer", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="OutPaymentBuffer_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
         public string OutPaymentBuffer(
@@ -208,7 +634,9 @@ namespace SharepointApp.OutwardPayments {
                     string statusCode, 
                     string statusDesc, 
                     string transactionStatus, 
-                    string transactionMessage) {
+                    string transactionMessage, 
+                    bool failed, 
+                    bool sentToBank) {
             object[] results = this.Invoke("OutPaymentBuffer", new object[] {
                         payeeAccountNo,
                         amount,
@@ -226,30 +654,10 @@ namespace SharepointApp.OutwardPayments {
                         statusCode,
                         statusDesc,
                         transactionStatus,
-                        transactionMessage});
+                        transactionMessage,
+                        failed,
+                        sentToBank});
             return ((string)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void OutPaymentBufferAsync(
-                    string payeeAccountNo, 
-                    decimal amount, 
-                    string payingBankAcc, 
-                    System.DateTime transactionDate, 
-                    string ftReference, 
-                    string statusMessage, 
-                    string transStatusMessage, 
-                    string merchantId, 
-                    string beneficiaryName, 
-                    string retrievalRefNumber, 
-                    string amountCurrency, 
-                    string status, 
-                    bool paid, 
-                    string statusCode, 
-                    string statusDesc, 
-                    string transactionStatus, 
-                    string transactionMessage) {
-            this.OutPaymentBufferAsync(payeeAccountNo, amount, payingBankAcc, transactionDate, ftReference, statusMessage, transStatusMessage, merchantId, beneficiaryName, retrievalRefNumber, amountCurrency, status, paid, statusCode, statusDesc, transactionStatus, transactionMessage, null);
         }
         
         /// <remarks/>
@@ -271,6 +679,32 @@ namespace SharepointApp.OutwardPayments {
                     string statusDesc, 
                     string transactionStatus, 
                     string transactionMessage, 
+                    bool failed, 
+                    bool sentToBank) {
+            this.OutPaymentBufferAsync(payeeAccountNo, amount, payingBankAcc, transactionDate, ftReference, statusMessage, transStatusMessage, merchantId, beneficiaryName, retrievalRefNumber, amountCurrency, status, paid, statusCode, statusDesc, transactionStatus, transactionMessage, failed, sentToBank, null);
+        }
+        
+        /// <remarks/>
+        public void OutPaymentBufferAsync(
+                    string payeeAccountNo, 
+                    decimal amount, 
+                    string payingBankAcc, 
+                    System.DateTime transactionDate, 
+                    string ftReference, 
+                    string statusMessage, 
+                    string transStatusMessage, 
+                    string merchantId, 
+                    string beneficiaryName, 
+                    string retrievalRefNumber, 
+                    string amountCurrency, 
+                    string status, 
+                    bool paid, 
+                    string statusCode, 
+                    string statusDesc, 
+                    string transactionStatus, 
+                    string transactionMessage, 
+                    bool failed, 
+                    bool sentToBank, 
                     object userState) {
             if ((this.OutPaymentBufferOperationCompleted == null)) {
                 this.OutPaymentBufferOperationCompleted = new System.Threading.SendOrPostCallback(this.OnOutPaymentBufferOperationCompleted);
@@ -292,7 +726,9 @@ namespace SharepointApp.OutwardPayments {
                         statusCode,
                         statusDesc,
                         transactionStatus,
-                        transactionMessage}, this.OutPaymentBufferOperationCompleted, userState);
+                        transactionMessage,
+                        failed,
+                        sentToBank}, this.OutPaymentBufferOperationCompleted, userState);
         }
         
         private void OnOutPaymentBufferOperationCompleted(object arg) {
@@ -303,30 +739,280 @@ namespace SharepointApp.OutwardPayments {
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:convertDocToBase64", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="convertDocToBase64_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:QueryTransaction", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="QueryTransaction_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public void QueryTransaction(string merchantID, string retrievalNumber) {
+            this.Invoke("QueryTransaction", new object[] {
+                        merchantID,
+                        retrievalNumber});
+        }
+        
+        /// <remarks/>
+        public void QueryTransactionAsync(string merchantID, string retrievalNumber) {
+            this.QueryTransactionAsync(merchantID, retrievalNumber, null);
+        }
+        
+        /// <remarks/>
+        public void QueryTransactionAsync(string merchantID, string retrievalNumber, object userState) {
+            if ((this.QueryTransactionOperationCompleted == null)) {
+                this.QueryTransactionOperationCompleted = new System.Threading.SendOrPostCallback(this.OnQueryTransactionOperationCompleted);
+            }
+            this.InvokeAsync("QueryTransaction", new object[] {
+                        merchantID,
+                        retrievalNumber}, this.QueryTransactionOperationCompleted, userState);
+        }
+        
+        private void OnQueryTransactionOperationCompleted(object arg) {
+            if ((this.QueryTransactionCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.QueryTransactionCompleted(this, new System.ComponentModel.AsyncCompletedEventArgs(invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:getDocBase64", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="getDocBase64_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
-        public string convertDocToBase64() {
-            object[] results = this.Invoke("convertDocToBase64", new object[0]);
+        public string getDocBase64(string docNo) {
+            object[] results = this.Invoke("getDocBase64", new object[] {
+                        docNo});
             return ((string)(results[0]));
         }
         
         /// <remarks/>
-        public void convertDocToBase64Async() {
-            this.convertDocToBase64Async(null);
+        public void getDocBase64Async(string docNo) {
+            this.getDocBase64Async(docNo, null);
         }
         
         /// <remarks/>
-        public void convertDocToBase64Async(object userState) {
-            if ((this.convertDocToBase64OperationCompleted == null)) {
-                this.convertDocToBase64OperationCompleted = new System.Threading.SendOrPostCallback(this.OnconvertDocToBase64OperationCompleted);
+        public void getDocBase64Async(string docNo, object userState) {
+            if ((this.getDocBase64OperationCompleted == null)) {
+                this.getDocBase64OperationCompleted = new System.Threading.SendOrPostCallback(this.OngetDocBase64OperationCompleted);
             }
-            this.InvokeAsync("convertDocToBase64", new object[0], this.convertDocToBase64OperationCompleted, userState);
+            this.InvokeAsync("getDocBase64", new object[] {
+                        docNo}, this.getDocBase64OperationCompleted, userState);
         }
         
-        private void OnconvertDocToBase64OperationCompleted(object arg) {
-            if ((this.convertDocToBase64Completed != null)) {
+        private void OngetDocBase64OperationCompleted(object arg) {
+            if ((this.getDocBase64Completed != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.convertDocToBase64Completed(this, new convertDocToBase64CompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+                this.getDocBase64Completed(this, new getDocBase64CompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:getPayeeBankName", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="getPayeeBankName_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public string getPayeeBankName(string bankCode) {
+            object[] results = this.Invoke("getPayeeBankName", new object[] {
+                        bankCode});
+            return ((string)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void getPayeeBankNameAsync(string bankCode) {
+            this.getPayeeBankNameAsync(bankCode, null);
+        }
+        
+        /// <remarks/>
+        public void getPayeeBankNameAsync(string bankCode, object userState) {
+            if ((this.getPayeeBankNameOperationCompleted == null)) {
+                this.getPayeeBankNameOperationCompleted = new System.Threading.SendOrPostCallback(this.OngetPayeeBankNameOperationCompleted);
+            }
+            this.InvokeAsync("getPayeeBankName", new object[] {
+                        bankCode}, this.getPayeeBankNameOperationCompleted, userState);
+        }
+        
+        private void OngetPayeeBankNameOperationCompleted(object arg) {
+            if ((this.getPayeeBankNameCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.getPayeeBankNameCompleted(this, new getPayeeBankNameCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:getUrls", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="getUrls_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public void getUrls() {
+            this.Invoke("getUrls", new object[0]);
+        }
+        
+        /// <remarks/>
+        public void getUrlsAsync() {
+            this.getUrlsAsync(null);
+        }
+        
+        /// <remarks/>
+        public void getUrlsAsync(object userState) {
+            if ((this.getUrlsOperationCompleted == null)) {
+                this.getUrlsOperationCompleted = new System.Threading.SendOrPostCallback(this.OngetUrlsOperationCompleted);
+            }
+            this.InvokeAsync("getUrls", new object[0], this.getUrlsOperationCompleted, userState);
+        }
+        
+        private void OngetUrlsOperationCompleted(object arg) {
+            if ((this.getUrlsCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.getUrlsCompleted(this, new System.ComponentModel.AsyncCompletedEventArgs(invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:insertSMSDetails", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="insertSMSDetails_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public void insertSMSDetails(string docNo, bool tocts) {
+            this.Invoke("insertSMSDetails", new object[] {
+                        docNo,
+                        tocts});
+        }
+        
+        /// <remarks/>
+        public void insertSMSDetailsAsync(string docNo, bool tocts) {
+            this.insertSMSDetailsAsync(docNo, tocts, null);
+        }
+        
+        /// <remarks/>
+        public void insertSMSDetailsAsync(string docNo, bool tocts, object userState) {
+            if ((this.insertSMSDetailsOperationCompleted == null)) {
+                this.insertSMSDetailsOperationCompleted = new System.Threading.SendOrPostCallback(this.OninsertSMSDetailsOperationCompleted);
+            }
+            this.InvokeAsync("insertSMSDetails", new object[] {
+                        docNo,
+                        tocts}, this.insertSMSDetailsOperationCompleted, userState);
+        }
+        
+        private void OninsertSMSDetailsOperationCompleted(object arg) {
+            if ((this.insertSMSDetailsCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.insertSMSDetailsCompleted(this, new System.ComponentModel.AsyncCompletedEventArgs(invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:isApproverLocationValid", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="isApproverLocationValid_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public bool isApproverLocationValid(string docNumber, string loggedInUser) {
+            object[] results = this.Invoke("isApproverLocationValid", new object[] {
+                        docNumber,
+                        loggedInUser});
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void isApproverLocationValidAsync(string docNumber, string loggedInUser) {
+            this.isApproverLocationValidAsync(docNumber, loggedInUser, null);
+        }
+        
+        /// <remarks/>
+        public void isApproverLocationValidAsync(string docNumber, string loggedInUser, object userState) {
+            if ((this.isApproverLocationValidOperationCompleted == null)) {
+                this.isApproverLocationValidOperationCompleted = new System.Threading.SendOrPostCallback(this.OnisApproverLocationValidOperationCompleted);
+            }
+            this.InvokeAsync("isApproverLocationValid", new object[] {
+                        docNumber,
+                        loggedInUser}, this.isApproverLocationValidOperationCompleted, userState);
+        }
+        
+        private void OnisApproverLocationValidOperationCompleted(object arg) {
+            if ((this.isApproverLocationValidCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.isApproverLocationValidCompleted(this, new isApproverLocationValidCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:isEFTLineValid", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="isEFTLineValid_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public bool isEFTLineValid(string referenceNo, decimal amount, string accountNumber) {
+            object[] results = this.Invoke("isEFTLineValid", new object[] {
+                        referenceNo,
+                        amount,
+                        accountNumber});
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void isEFTLineValidAsync(string referenceNo, decimal amount, string accountNumber) {
+            this.isEFTLineValidAsync(referenceNo, amount, accountNumber, null);
+        }
+        
+        /// <remarks/>
+        public void isEFTLineValidAsync(string referenceNo, decimal amount, string accountNumber, object userState) {
+            if ((this.isEFTLineValidOperationCompleted == null)) {
+                this.isEFTLineValidOperationCompleted = new System.Threading.SendOrPostCallback(this.OnisEFTLineValidOperationCompleted);
+            }
+            this.InvokeAsync("isEFTLineValid", new object[] {
+                        referenceNo,
+                        amount,
+                        accountNumber}, this.isEFTLineValidOperationCompleted, userState);
+        }
+        
+        private void OnisEFTLineValidOperationCompleted(object arg) {
+            if ((this.isEFTLineValidCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.isEFTLineValidCompleted(this, new isEFTLineValidCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:markSendPaymentSMS", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="markSendPaymentSMS_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public void markSendPaymentSMS(string retrievalRefNumber, bool paid, decimal amountPaid, string beneficiaryName) {
+            this.Invoke("markSendPaymentSMS", new object[] {
+                        retrievalRefNumber,
+                        paid,
+                        amountPaid,
+                        beneficiaryName});
+        }
+        
+        /// <remarks/>
+        public void markSendPaymentSMSAsync(string retrievalRefNumber, bool paid, decimal amountPaid, string beneficiaryName) {
+            this.markSendPaymentSMSAsync(retrievalRefNumber, paid, amountPaid, beneficiaryName, null);
+        }
+        
+        /// <remarks/>
+        public void markSendPaymentSMSAsync(string retrievalRefNumber, bool paid, decimal amountPaid, string beneficiaryName, object userState) {
+            if ((this.markSendPaymentSMSOperationCompleted == null)) {
+                this.markSendPaymentSMSOperationCompleted = new System.Threading.SendOrPostCallback(this.OnmarkSendPaymentSMSOperationCompleted);
+            }
+            this.InvokeAsync("markSendPaymentSMS", new object[] {
+                        retrievalRefNumber,
+                        paid,
+                        amountPaid,
+                        beneficiaryName}, this.markSendPaymentSMSOperationCompleted, userState);
+        }
+        
+        private void OnmarkSendPaymentSMSOperationCompleted(object arg) {
+            if ((this.markSendPaymentSMSCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.markSendPaymentSMSCompleted(this, new System.ComponentModel.AsyncCompletedEventArgs(invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:validateBankAccount", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="validateBankAccount_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
+        public string validateBankAccount(string accountNumber, string bankCode) {
+            object[] results = this.Invoke("validateBankAccount", new object[] {
+                        accountNumber,
+                        bankCode});
+            return ((string)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void validateBankAccountAsync(string accountNumber, string bankCode) {
+            this.validateBankAccountAsync(accountNumber, bankCode, null);
+        }
+        
+        /// <remarks/>
+        public void validateBankAccountAsync(string accountNumber, string bankCode, object userState) {
+            if ((this.validateBankAccountOperationCompleted == null)) {
+                this.validateBankAccountOperationCompleted = new System.Threading.SendOrPostCallback(this.OnvalidateBankAccountOperationCompleted);
+            }
+            this.InvokeAsync("validateBankAccount", new object[] {
+                        accountNumber,
+                        bankCode}, this.validateBankAccountOperationCompleted, userState);
+        }
+        
+        private void OnvalidateBankAccountOperationCompleted(object arg) {
+            if ((this.validateBankAccountCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.validateBankAccountCompleted(this, new validateBankAccountCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -346,6 +1032,66 @@ namespace SharepointApp.OutwardPayments {
                 return true;
             }
             return false;
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void CheckIfWorkingHoursCompletedEventHandler(object sender, CheckIfWorkingHoursCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class CheckIfWorkingHoursCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal CheckIfWorkingHoursCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void DetermineIfIsNonWorkingCompletedEventHandler(object sender, DetermineIfIsNonWorkingCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class DetermineIfIsNonWorkingCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal DetermineIfIsNonWorkingCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public System.DateTime bcDate {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.DateTime)(this.results[1]));
+            }
         }
     }
     
@@ -371,6 +1117,84 @@ namespace SharepointApp.OutwardPayments {
             get {
                 this.RaiseExceptionIfNecessary();
                 return ((string)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetDefaultClaimsPaymodeCompletedEventHandler(object sender, GetDefaultClaimsPaymodeCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetDefaultClaimsPaymodeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetDefaultClaimsPaymodeCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public string Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetDefaultPayModeCompletedEventHandler(object sender, GetDefaultPayModeCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetDefaultPayModeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetDefaultPayModeCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public string Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetFinancialStatementCompletedEventHandler(object sender, GetFinancialStatementCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetFinancialStatementCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetFinancialStatementCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
             }
         }
     }
@@ -403,6 +1227,84 @@ namespace SharepointApp.OutwardPayments {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetNextKRAEntryNoCompletedEventHandler(object sender, GetNextKRAEntryNoCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetNextKRAEntryNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetNextKRAEntryNoCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetNextLogEntryNoCompletedEventHandler(object sender, GetNextLogEntryNoCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetNextLogEntryNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetNextLogEntryNoCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetTimeToSendCompletedEventHandler(object sender, GetTimeToSendCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetTimeToSendCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetTimeToSendCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.DateTime Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.DateTime)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void InsertDocDBMSCompletedEventHandler(object sender, InsertDocDBMSCompletedEventArgs e);
     
     /// <remarks/>
@@ -414,6 +1316,40 @@ namespace SharepointApp.OutwardPayments {
         private object[] results;
         
         internal InsertDocDBMSCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public string Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void LogErrorCompletedEventHandler(object sender, System.ComponentModel.AsyncCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void LogInfoCompletedEventHandler(object sender, System.ComponentModel.AsyncCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void ModifyDocDBMSCompletedEventHandler(object sender, ModifyDocDBMSCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class ModifyDocDBMSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal ModifyDocDBMSCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -455,17 +1391,137 @@ namespace SharepointApp.OutwardPayments {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
-    public delegate void convertDocToBase64CompletedEventHandler(object sender, convertDocToBase64CompletedEventArgs e);
+    public delegate void QueryTransactionCompletedEventHandler(object sender, System.ComponentModel.AsyncCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void getDocBase64CompletedEventHandler(object sender, getDocBase64CompletedEventArgs e);
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class convertDocToBase64CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+    public partial class getDocBase64CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
         
         private object[] results;
         
-        internal convertDocToBase64CompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+        internal getDocBase64CompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public string Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void getPayeeBankNameCompletedEventHandler(object sender, getPayeeBankNameCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class getPayeeBankNameCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal getPayeeBankNameCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public string Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void getUrlsCompletedEventHandler(object sender, System.ComponentModel.AsyncCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void insertSMSDetailsCompletedEventHandler(object sender, System.ComponentModel.AsyncCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void isApproverLocationValidCompletedEventHandler(object sender, isApproverLocationValidCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class isApproverLocationValidCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal isApproverLocationValidCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void isEFTLineValidCompletedEventHandler(object sender, isEFTLineValidCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class isEFTLineValidCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal isEFTLineValidCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void markSendPaymentSMSCompletedEventHandler(object sender, System.ComponentModel.AsyncCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void validateBankAccountCompletedEventHandler(object sender, validateBankAccountCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class validateBankAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal validateBankAccountCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }

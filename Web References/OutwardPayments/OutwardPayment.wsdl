@@ -2,6 +2,33 @@
 <definitions xmlns:tns="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment" targetNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment" xmlns="http://schemas.xmlsoap.org/wsdl/">
   <types>
     <schema elementFormDefault="qualified" targetNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment" xmlns="http://www.w3.org/2001/XMLSchema">
+      <element name="CheckIfWorkingHours">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="CheckIfWorkingHours_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="boolean" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="DetermineIfIsNonWorking">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="bcDate" type="date" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="DetermineIfIsNonWorking_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="boolean" />
+            <element minOccurs="1" maxOccurs="1" name="bcDate" type="date" />
+          </sequence>
+        </complexType>
+      </element>
       <element name="GetAccessToken">
         <complexType>
           <sequence />
@@ -14,6 +41,49 @@
           </sequence>
         </complexType>
       </element>
+      <element name="GetDefaultClaimsPaymode">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="bankCode" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="amount" type="decimal" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetDefaultClaimsPaymode_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetDefaultPayMode">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="GetDefaultPayMode_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetFinancialStatement">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="date" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="accountNumber" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="companyCode" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetFinancialStatement_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="boolean" />
+          </sequence>
+        </complexType>
+      </element>
       <element name="GetNextEntryNo">
         <complexType>
           <sequence />
@@ -23,6 +93,44 @@
         <complexType>
           <sequence>
             <element minOccurs="1" maxOccurs="1" name="return_value" type="int" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetNextKRAEntryNo">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="GetNextKRAEntryNo_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="int" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetNextLogEntryNo">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="GetNextLogEntryNo_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="int" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetTimeToSend">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="amount" type="decimal" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetTimeToSend_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="dateTime" />
           </sequence>
         </complexType>
       </element>
@@ -39,6 +147,47 @@
         </complexType>
       </element>
       <element name="InsertDocDBMS_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="LogError">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="errorMessage" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="LogError_Result">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="LogInfo">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="message" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="LogInfo_Result">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="ModifyDocDBMS">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="lineNo" type="int" />
+            <element minOccurs="1" maxOccurs="1" name="link" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="fileName" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="module" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ModifyDocDBMS_Result">
         <complexType>
           <sequence>
             <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
@@ -65,6 +214,8 @@
             <element minOccurs="1" maxOccurs="1" name="statusDesc" type="string" />
             <element minOccurs="1" maxOccurs="1" name="transactionStatus" type="string" />
             <element minOccurs="1" maxOccurs="1" name="transactionMessage" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="failed" type="boolean" />
+            <element minOccurs="1" maxOccurs="1" name="sentToBank" type="boolean" />
           </sequence>
         </complexType>
       </element>
@@ -75,12 +226,125 @@
           </sequence>
         </complexType>
       </element>
-      <element name="convertDocToBase64">
+      <element name="QueryTransaction">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="merchantID" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="retrievalNumber" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="QueryTransaction_Result">
         <complexType>
           <sequence />
         </complexType>
       </element>
-      <element name="convertDocToBase64_Result">
+      <element name="getDocBase64">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="docNo" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="getDocBase64_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="getPayeeBankName">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="bankCode" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="getPayeeBankName_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="getUrls">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="getUrls_Result">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="insertSMSDetails">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="docNo" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="tocts" type="boolean" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="insertSMSDetails_Result">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="isApproverLocationValid">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="docNumber" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="loggedInUser" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="isApproverLocationValid_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="boolean" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="isEFTLineValid">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="referenceNo" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="amount" type="decimal" />
+            <element minOccurs="1" maxOccurs="1" name="accountNumber" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="isEFTLineValid_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="boolean" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="markSendPaymentSMS">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="retrievalRefNumber" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="paid" type="boolean" />
+            <element minOccurs="1" maxOccurs="1" name="amountPaid" type="decimal" />
+            <element minOccurs="1" maxOccurs="1" name="beneficiaryName" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="markSendPaymentSMS_Result">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="validateBankAccount">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="accountNumber" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="bankCode" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="validateBankAccount_Result">
         <complexType>
           <sequence>
             <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
@@ -89,11 +353,41 @@
       </element>
     </schema>
   </types>
+  <message name="CheckIfWorkingHours">
+    <part name="parameters" element="tns:CheckIfWorkingHours" />
+  </message>
+  <message name="CheckIfWorkingHours_Result">
+    <part name="parameters" element="tns:CheckIfWorkingHours_Result" />
+  </message>
+  <message name="DetermineIfIsNonWorking">
+    <part name="parameters" element="tns:DetermineIfIsNonWorking" />
+  </message>
+  <message name="DetermineIfIsNonWorking_Result">
+    <part name="parameters" element="tns:DetermineIfIsNonWorking_Result" />
+  </message>
   <message name="GetAccessToken">
     <part name="parameters" element="tns:GetAccessToken" />
   </message>
   <message name="GetAccessToken_Result">
     <part name="parameters" element="tns:GetAccessToken_Result" />
+  </message>
+  <message name="GetDefaultClaimsPaymode">
+    <part name="parameters" element="tns:GetDefaultClaimsPaymode" />
+  </message>
+  <message name="GetDefaultClaimsPaymode_Result">
+    <part name="parameters" element="tns:GetDefaultClaimsPaymode_Result" />
+  </message>
+  <message name="GetDefaultPayMode">
+    <part name="parameters" element="tns:GetDefaultPayMode" />
+  </message>
+  <message name="GetDefaultPayMode_Result">
+    <part name="parameters" element="tns:GetDefaultPayMode_Result" />
+  </message>
+  <message name="GetFinancialStatement">
+    <part name="parameters" element="tns:GetFinancialStatement" />
+  </message>
+  <message name="GetFinancialStatement_Result">
+    <part name="parameters" element="tns:GetFinancialStatement_Result" />
   </message>
   <message name="GetNextEntryNo">
     <part name="parameters" element="tns:GetNextEntryNo" />
@@ -101,11 +395,47 @@
   <message name="GetNextEntryNo_Result">
     <part name="parameters" element="tns:GetNextEntryNo_Result" />
   </message>
+  <message name="GetNextKRAEntryNo">
+    <part name="parameters" element="tns:GetNextKRAEntryNo" />
+  </message>
+  <message name="GetNextKRAEntryNo_Result">
+    <part name="parameters" element="tns:GetNextKRAEntryNo_Result" />
+  </message>
+  <message name="GetNextLogEntryNo">
+    <part name="parameters" element="tns:GetNextLogEntryNo" />
+  </message>
+  <message name="GetNextLogEntryNo_Result">
+    <part name="parameters" element="tns:GetNextLogEntryNo_Result" />
+  </message>
+  <message name="GetTimeToSend">
+    <part name="parameters" element="tns:GetTimeToSend" />
+  </message>
+  <message name="GetTimeToSend_Result">
+    <part name="parameters" element="tns:GetTimeToSend_Result" />
+  </message>
   <message name="InsertDocDBMS">
     <part name="parameters" element="tns:InsertDocDBMS" />
   </message>
   <message name="InsertDocDBMS_Result">
     <part name="parameters" element="tns:InsertDocDBMS_Result" />
+  </message>
+  <message name="LogError">
+    <part name="parameters" element="tns:LogError" />
+  </message>
+  <message name="LogError_Result">
+    <part name="parameters" element="tns:LogError_Result" />
+  </message>
+  <message name="LogInfo">
+    <part name="parameters" element="tns:LogInfo" />
+  </message>
+  <message name="LogInfo_Result">
+    <part name="parameters" element="tns:LogInfo_Result" />
+  </message>
+  <message name="ModifyDocDBMS">
+    <part name="parameters" element="tns:ModifyDocDBMS" />
+  </message>
+  <message name="ModifyDocDBMS_Result">
+    <part name="parameters" element="tns:ModifyDocDBMS_Result" />
   </message>
   <message name="OutPaymentBuffer">
     <part name="parameters" element="tns:OutPaymentBuffer" />
@@ -113,42 +443,211 @@
   <message name="OutPaymentBuffer_Result">
     <part name="parameters" element="tns:OutPaymentBuffer_Result" />
   </message>
-  <message name="convertDocToBase64">
-    <part name="parameters" element="tns:convertDocToBase64" />
+  <message name="QueryTransaction">
+    <part name="parameters" element="tns:QueryTransaction" />
   </message>
-  <message name="convertDocToBase64_Result">
-    <part name="parameters" element="tns:convertDocToBase64_Result" />
+  <message name="QueryTransaction_Result">
+    <part name="parameters" element="tns:QueryTransaction_Result" />
+  </message>
+  <message name="getDocBase64">
+    <part name="parameters" element="tns:getDocBase64" />
+  </message>
+  <message name="getDocBase64_Result">
+    <part name="parameters" element="tns:getDocBase64_Result" />
+  </message>
+  <message name="getPayeeBankName">
+    <part name="parameters" element="tns:getPayeeBankName" />
+  </message>
+  <message name="getPayeeBankName_Result">
+    <part name="parameters" element="tns:getPayeeBankName_Result" />
+  </message>
+  <message name="getUrls">
+    <part name="parameters" element="tns:getUrls" />
+  </message>
+  <message name="getUrls_Result">
+    <part name="parameters" element="tns:getUrls_Result" />
+  </message>
+  <message name="insertSMSDetails">
+    <part name="parameters" element="tns:insertSMSDetails" />
+  </message>
+  <message name="insertSMSDetails_Result">
+    <part name="parameters" element="tns:insertSMSDetails_Result" />
+  </message>
+  <message name="isApproverLocationValid">
+    <part name="parameters" element="tns:isApproverLocationValid" />
+  </message>
+  <message name="isApproverLocationValid_Result">
+    <part name="parameters" element="tns:isApproverLocationValid_Result" />
+  </message>
+  <message name="isEFTLineValid">
+    <part name="parameters" element="tns:isEFTLineValid" />
+  </message>
+  <message name="isEFTLineValid_Result">
+    <part name="parameters" element="tns:isEFTLineValid_Result" />
+  </message>
+  <message name="markSendPaymentSMS">
+    <part name="parameters" element="tns:markSendPaymentSMS" />
+  </message>
+  <message name="markSendPaymentSMS_Result">
+    <part name="parameters" element="tns:markSendPaymentSMS_Result" />
+  </message>
+  <message name="validateBankAccount">
+    <part name="parameters" element="tns:validateBankAccount" />
+  </message>
+  <message name="validateBankAccount_Result">
+    <part name="parameters" element="tns:validateBankAccount_Result" />
   </message>
   <portType name="OutwardPayment_Port">
+    <operation name="CheckIfWorkingHours">
+      <input name="CheckIfWorkingHours" message="tns:CheckIfWorkingHours" />
+      <output name="CheckIfWorkingHours_Result" message="tns:CheckIfWorkingHours_Result" />
+    </operation>
+    <operation name="DetermineIfIsNonWorking">
+      <input name="DetermineIfIsNonWorking" message="tns:DetermineIfIsNonWorking" />
+      <output name="DetermineIfIsNonWorking_Result" message="tns:DetermineIfIsNonWorking_Result" />
+    </operation>
     <operation name="GetAccessToken">
       <input name="GetAccessToken" message="tns:GetAccessToken" />
       <output name="GetAccessToken_Result" message="tns:GetAccessToken_Result" />
+    </operation>
+    <operation name="GetDefaultClaimsPaymode">
+      <input name="GetDefaultClaimsPaymode" message="tns:GetDefaultClaimsPaymode" />
+      <output name="GetDefaultClaimsPaymode_Result" message="tns:GetDefaultClaimsPaymode_Result" />
+    </operation>
+    <operation name="GetDefaultPayMode">
+      <input name="GetDefaultPayMode" message="tns:GetDefaultPayMode" />
+      <output name="GetDefaultPayMode_Result" message="tns:GetDefaultPayMode_Result" />
+    </operation>
+    <operation name="GetFinancialStatement">
+      <input name="GetFinancialStatement" message="tns:GetFinancialStatement" />
+      <output name="GetFinancialStatement_Result" message="tns:GetFinancialStatement_Result" />
     </operation>
     <operation name="GetNextEntryNo">
       <input name="GetNextEntryNo" message="tns:GetNextEntryNo" />
       <output name="GetNextEntryNo_Result" message="tns:GetNextEntryNo_Result" />
     </operation>
+    <operation name="GetNextKRAEntryNo">
+      <input name="GetNextKRAEntryNo" message="tns:GetNextKRAEntryNo" />
+      <output name="GetNextKRAEntryNo_Result" message="tns:GetNextKRAEntryNo_Result" />
+    </operation>
+    <operation name="GetNextLogEntryNo">
+      <input name="GetNextLogEntryNo" message="tns:GetNextLogEntryNo" />
+      <output name="GetNextLogEntryNo_Result" message="tns:GetNextLogEntryNo_Result" />
+    </operation>
+    <operation name="GetTimeToSend">
+      <input name="GetTimeToSend" message="tns:GetTimeToSend" />
+      <output name="GetTimeToSend_Result" message="tns:GetTimeToSend_Result" />
+    </operation>
     <operation name="InsertDocDBMS">
       <input name="InsertDocDBMS" message="tns:InsertDocDBMS" />
       <output name="InsertDocDBMS_Result" message="tns:InsertDocDBMS_Result" />
+    </operation>
+    <operation name="LogError">
+      <input name="LogError" message="tns:LogError" />
+      <output name="LogError_Result" message="tns:LogError_Result" />
+    </operation>
+    <operation name="LogInfo">
+      <input name="LogInfo" message="tns:LogInfo" />
+      <output name="LogInfo_Result" message="tns:LogInfo_Result" />
+    </operation>
+    <operation name="ModifyDocDBMS">
+      <input name="ModifyDocDBMS" message="tns:ModifyDocDBMS" />
+      <output name="ModifyDocDBMS_Result" message="tns:ModifyDocDBMS_Result" />
     </operation>
     <operation name="OutPaymentBuffer">
       <input name="OutPaymentBuffer" message="tns:OutPaymentBuffer" />
       <output name="OutPaymentBuffer_Result" message="tns:OutPaymentBuffer_Result" />
     </operation>
-    <operation name="convertDocToBase64">
-      <input name="convertDocToBase64" message="tns:convertDocToBase64" />
-      <output name="convertDocToBase64_Result" message="tns:convertDocToBase64_Result" />
+    <operation name="QueryTransaction">
+      <input name="QueryTransaction" message="tns:QueryTransaction" />
+      <output name="QueryTransaction_Result" message="tns:QueryTransaction_Result" />
+    </operation>
+    <operation name="getDocBase64">
+      <input name="getDocBase64" message="tns:getDocBase64" />
+      <output name="getDocBase64_Result" message="tns:getDocBase64_Result" />
+    </operation>
+    <operation name="getPayeeBankName">
+      <input name="getPayeeBankName" message="tns:getPayeeBankName" />
+      <output name="getPayeeBankName_Result" message="tns:getPayeeBankName_Result" />
+    </operation>
+    <operation name="getUrls">
+      <input name="getUrls" message="tns:getUrls" />
+      <output name="getUrls_Result" message="tns:getUrls_Result" />
+    </operation>
+    <operation name="insertSMSDetails">
+      <input name="insertSMSDetails" message="tns:insertSMSDetails" />
+      <output name="insertSMSDetails_Result" message="tns:insertSMSDetails_Result" />
+    </operation>
+    <operation name="isApproverLocationValid">
+      <input name="isApproverLocationValid" message="tns:isApproverLocationValid" />
+      <output name="isApproverLocationValid_Result" message="tns:isApproverLocationValid_Result" />
+    </operation>
+    <operation name="isEFTLineValid">
+      <input name="isEFTLineValid" message="tns:isEFTLineValid" />
+      <output name="isEFTLineValid_Result" message="tns:isEFTLineValid_Result" />
+    </operation>
+    <operation name="markSendPaymentSMS">
+      <input name="markSendPaymentSMS" message="tns:markSendPaymentSMS" />
+      <output name="markSendPaymentSMS_Result" message="tns:markSendPaymentSMS_Result" />
+    </operation>
+    <operation name="validateBankAccount">
+      <input name="validateBankAccount" message="tns:validateBankAccount" />
+      <output name="validateBankAccount_Result" message="tns:validateBankAccount_Result" />
     </operation>
   </portType>
   <binding name="OutwardPayment_Binding" type="tns:OutwardPayment_Port">
     <binding transport="http://schemas.xmlsoap.org/soap/http" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+    <operation name="CheckIfWorkingHours">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:CheckIfWorkingHours" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="CheckIfWorkingHours">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="CheckIfWorkingHours_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="DetermineIfIsNonWorking">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:DetermineIfIsNonWorking" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="DetermineIfIsNonWorking">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="DetermineIfIsNonWorking_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
     <operation name="GetAccessToken">
       <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetAccessToken" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
       <input name="GetAccessToken">
         <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
       </input>
       <output name="GetAccessToken_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="GetDefaultClaimsPaymode">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetDefaultClaimsPaymode" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="GetDefaultClaimsPaymode">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="GetDefaultClaimsPaymode_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="GetDefaultPayMode">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetDefaultPayMode" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="GetDefaultPayMode">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="GetDefaultPayMode_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="GetFinancialStatement">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetFinancialStatement" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="GetFinancialStatement">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="GetFinancialStatement_Result">
         <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
       </output>
     </operation>
@@ -161,12 +660,66 @@
         <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
       </output>
     </operation>
+    <operation name="GetNextKRAEntryNo">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetNextKRAEntryNo" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="GetNextKRAEntryNo">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="GetNextKRAEntryNo_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="GetNextLogEntryNo">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetNextLogEntryNo" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="GetNextLogEntryNo">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="GetNextLogEntryNo_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="GetTimeToSend">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:GetTimeToSend" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="GetTimeToSend">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="GetTimeToSend_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
     <operation name="InsertDocDBMS">
       <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:InsertDocDBMS" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
       <input name="InsertDocDBMS">
         <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
       </input>
       <output name="InsertDocDBMS_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="LogError">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:LogError" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="LogError">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="LogError_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="LogInfo">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:LogInfo" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="LogInfo">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="LogInfo_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="ModifyDocDBMS">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:ModifyDocDBMS" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="ModifyDocDBMS">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="ModifyDocDBMS_Result">
         <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
       </output>
     </operation>
@@ -179,19 +732,91 @@
         <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
       </output>
     </operation>
-    <operation name="convertDocToBase64">
-      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:convertDocToBase64" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
-      <input name="convertDocToBase64">
+    <operation name="QueryTransaction">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:QueryTransaction" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="QueryTransaction">
         <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
       </input>
-      <output name="convertDocToBase64_Result">
+      <output name="QueryTransaction_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="getDocBase64">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:getDocBase64" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="getDocBase64">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="getDocBase64_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="getPayeeBankName">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:getPayeeBankName" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="getPayeeBankName">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="getPayeeBankName_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="getUrls">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:getUrls" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="getUrls">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="getUrls_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="insertSMSDetails">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:insertSMSDetails" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="insertSMSDetails">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="insertSMSDetails_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="isApproverLocationValid">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:isApproverLocationValid" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="isApproverLocationValid">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="isApproverLocationValid_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="isEFTLineValid">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:isEFTLineValid" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="isEFTLineValid">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="isEFTLineValid_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="markSendPaymentSMS">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:markSendPaymentSMS" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="markSendPaymentSMS">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="markSendPaymentSMS_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="validateBankAccount">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:validateBankAccount" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="validateBankAccount">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="validateBankAccount_Result">
         <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
       </output>
     </operation>
   </binding>
   <service name="OutwardPayment">
     <port name="OutwardPayment_Port" binding="tns:OutwardPayment_Binding">
-      <address location="http://10.200.5.184:7047/Jumuika/WS/THE%20JUDICIARY-PAYROLL/Codeunit/OutwardPayment" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <address location="http://erptest2.court.go.ke:9047/Jumuika/WS/Judiciary/Codeunit/OutwardPayment" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
     </port>
   </service>
 </definitions>

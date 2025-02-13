@@ -36,8 +36,7 @@ namespace SharepointApp.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
-        [global::System.Configuration.DefaultSettingValueAttribute("http://10.200.5.184:7047/Jumuika/WS/THE%20JUDICIARY-PAYROLL/Codeunit/OutwardPayme" +
-            "nt")]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://erptest2.court.go.ke:9047/Jumuika/WS/Judiciary/Codeunit/OutwardPayment")]
         public string SharepointApp_OutwardPayments_OutwardPayment {
             get {
                 return ((string)(this["SharepointApp_OutwardPayments_OutwardPayment"]));

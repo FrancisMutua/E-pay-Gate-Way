@@ -88,6 +88,7 @@ namespace SharepointApp
             public string Subject { get; set; }
             public string Ref_No { get; set; }
             public string Ref_Id { get; set; }
+            public string LineNo { get; set; }
         }
         public static string getLibraryname(string module)
         {
@@ -196,13 +197,13 @@ namespace SharepointApp
                 }
             }
         }
-        public static bool saveAttachment(string docno, string link, string document_id, string module, string FileName, string tableid)
+        public static bool saveAttachment(string docno, string link, string document_id, string module, string FileName, string tableid, string lineNo="")
         {
             bool savedInBC = false;
             try
             {
-                
-                Helper.writeToFile(docno + "," + link + "," + document_id + "," + module + "," + FileName, docno.Replace("/","_").Replace("-","_").Replace(" ","_")+"_saveAttachment.txt");
+
+                Helper.writeToFile(docno + "," + link + "," + document_id + "," + module + "," + FileName+ ",lineNo="+ lineNo, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_") + "_saveAttachment.txt");
                 /*Attachments.Attachments card = new Attachments.Attachments();
                 Attachments.Attachments_Service svc = new Attachments.Attachments_Service();
                 svc.Url = baseurl + "Page/Attachments";
@@ -216,13 +217,23 @@ namespace SharepointApp
                 OutwardPayments.OutwardPayment svc = new OutwardPayments.OutwardPayment();
                 svc.Url = baseurl + "Codeunit/OutwardPayment";
                 svc.UseDefaultCredentials = true;
-                string mess = svc.InsertDocDBMS(docno, link, module, FileName, document_id, tableid);
+                string mess = "";
+                if (string.IsNullOrEmpty(lineNo))
+                {
+                    Helper.writeToFile(svc.Url, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_") + "InsertDocDBMSExec.txt");
+                    mess = svc.InsertDocDBMS(docno, link, module, FileName, document_id, tableid);
+                }
+                else
+                {
+                    Helper.writeToFile(svc.Url, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_") + "ModifyDocDBMSExec.txt");
+                    mess= svc.ModifyDocDBMS(Convert.ToInt32(lineNo), link, FileName, module);
+                }
                 Helper.writeToFile(mess, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_") + "_InsertDocDBMS.txt");
                 savedInBC = true;
             }
             catch (Exception ex)
             {
-                Helper.writeToFile(ex.Message, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_")  + "_saveAttachmentErr.txt");
+                Helper.writeToFile(ex.Message, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_") + "_saveAttachmentErr.txt");
             }
             return savedInBC;
         }

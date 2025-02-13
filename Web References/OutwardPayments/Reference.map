@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <DiscoveryClientResultsFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Results>
-    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="http://10.200.5.184:7047/Jumuika/WS/THE JUDICIARY-PAYROLL/Codeunit/OutwardPayment" filename="OutwardPayment.wsdl" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="http://erptest2.court.go.ke:9047/Jumuika/WS/Judiciary/Codeunit/OutwardPayment" filename="OutwardPayment.wsdl" />
   </Results>
 </DiscoveryClientResultsFile>
