@@ -105,7 +105,7 @@ namespace SharepointApp.Controllers
                 tableId = details.TableId;
             }
             catch (Exception ex) { }
-            if (module.Equals("MEMO"))
+            if (module.Equals("MEMO") || module.Equals("LBS"))
                 tableId = "212";
             if (string.IsNullOrEmpty(tableId))
             {
@@ -333,7 +333,8 @@ namespace SharepointApp.Controllers
                     string L_Name = details.Employee_Last_Name;
                     BCNO = document_no.Replace("/", "-");
 
-
+                    if (string.IsNullOrEmpty(staffNo))
+                        staffNo = "HR001";
                     //string fileToUpload = @"C:\StaffDocs\64372\General\C01529_CertOfGoodStanding.pdf";
 
                     // Set up the client context
@@ -368,6 +369,7 @@ namespace SharepointApp.Controllers
                         context.Load(documentSetContentType);
                         context.ExecuteQuery();
 
+
                         Microsoft.SharePoint.Client.ListItemCreationInformation newItem = new Microsoft.SharePoint.Client.ListItemCreationInformation
                         {
                             UnderlyingObjectType = Microsoft.SharePoint.Client.FileSystemObjectType.Folder,
@@ -380,9 +382,9 @@ namespace SharepointApp.Controllers
 
                         // Add metadata
                         documentSet["Employee_x0020_No"] = staffNo;
-                        documentSet["Employee_x0020_First_x0020_Name"] = F_Name;
-                        documentSet["Employee_x0020_Middle_x0020_Name"] = M_Name;
-                        documentSet["Employee_x0020_Last_x0020_Name"] = L_Name;
+                        documentSet["Employee_x0020_First_x0020_Name"] = F_Name + "";
+                        documentSet["Employee_x0020_Middle_x0020_Name"] = M_Name + "";
+                        documentSet["Employee_x0020_Last_x0020_Name"] = L_Name + "";
                         documentSet.Update();
                         context.ExecuteQuery();
                         //  Console.WriteLine($"Document Set {documentSetName} created successfully.");
@@ -764,6 +766,75 @@ namespace SharepointApp.Controllers
 
                         documentid = module + "_" + item["ID"] + "";
                         Helper.writeToFile("Uplaoded documentid=" + documentid, "UploadAttachments2.txt");
+                        parameters = "document_id=" + Helper.EncryptNew(documentid);
+                        // url = "https://jumuikapay.court.go.ke:92/EDMS/documentViewer.aspx?document_id=" + documentid + "&document_no=" + BCNO + "&module=" + module;
+                        //Helper.writeToFile("url=" + url, "url.txt");
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Helper.writeToFile(ex.Message, "Payment_FileUploadErr.txt");
+                    return Ok(new
+                    {
+                        status_code = 1,
+                        message = ex.Message,
+                        document_id = "",
+                    });
+                }
+            }
+            if (module.Equals("LBS"))
+            {
+                library = "CTS Library Service";
+                try
+                {
+                    Helper.writeToFile(documentBytes.Length + "", "LBS_FileDocBytes.txt");
+                    //  Helper.writeToFile(description + "," + filename + "," + documentBytes.Length + "," + document_number, "UploadAttachmentsParams.txt");
+                    using (Microsoft.SharePoint.Client.ClientContext client = new Microsoft.SharePoint.Client.ClientContext(SiteUrl))
+                    {
+                        var formLib = client.Web.Lists.GetByTitle(library);
+                        client.Load(formLib.RootFolder);
+                        client.ExecuteQuery();
+
+                        // Stream creation from documentBytes
+                        using (System.IO.MemoryStream stream = new System.IO.MemoryStream(documentBytes))
+                        {
+                            string fileUrl = formLib.RootFolder.ServerRelativeUrl + "/" + filename;
+                            Microsoft.SharePoint.Client.File.SaveBinaryDirect(client, fileUrl, stream, true); // true for overwriting the file
+                        }
+
+                        // Now get the uploaded file and update its metadata
+                        string fileRelativeUrl = formLib.RootFolder.ServerRelativeUrl + "/" + filename;
+                        Microsoft.SharePoint.Client.File uploadFile = client.Web.GetFileByServerRelativeUrl(fileRelativeUrl);
+                        client.Load(uploadFile);
+                        client.ExecuteQuery();
+
+
+                        Microsoft.SharePoint.Client.ListItem item = uploadFile.ListItemAllFields;
+
+                        item["Document_x0020_Type"] = doc_type;
+                        item["Description0"] = description;
+                        item["BCNO"] = document_no;
+                        item.Update();
+                        client.Load(uploadFile);
+                        client.Load(item, i => i["ID"]);
+                        client.ExecuteQuery();
+                        // Check if the file is checked out and check it in
+                        if (uploadFile.CheckOutType != Microsoft.SharePoint.Client.CheckOutType.None)
+                        {
+                            uploadFile.CheckIn("Checking in file after upload", Microsoft.SharePoint.Client.CheckinType.MajorCheckIn);
+                            client.ExecuteQuery();
+                        }
+
+                        // Handle versioning (if necessary)
+                        if (uploadFile.Level == Microsoft.SharePoint.Client.FileLevel.Draft)
+                        {
+                            uploadFile.Publish("Publishing file after upload");
+                            client.ExecuteQuery();
+                        }
+
+                        documentid = module + "_" + item["ID"] + "";
+                        Helper.writeToFile("Uplaoded documentid=" + documentid, "UploadAttachmentsLBS.txt");
                         parameters = "document_id=" + Helper.EncryptNew(documentid);
                         // url = "https://jumuikapay.court.go.ke:92/EDMS/documentViewer.aspx?document_id=" + documentid + "&document_no=" + BCNO + "&module=" + module;
                         //Helper.writeToFile("url=" + url, "url.txt");

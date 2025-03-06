@@ -115,6 +115,8 @@ namespace SharepointApp
                 library = "Payment Files";
             if (module.Equals("MEMO"))
                 library = "Internal Memo";
+            if (module.Equals("LBS"))
+                library = "CTS Library Service";
             return library;
         }
         public static void updateDocumentId(string library, string documentId, string module, string siteurl = "")
