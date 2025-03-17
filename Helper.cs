@@ -199,13 +199,13 @@ namespace SharepointApp
                 }
             }
         }
-        public static bool saveAttachment(string docno, string link, string document_id, string module, string FileName, string tableid, string lineNo="")
+        public static bool saveAttachment(string docno, string link, string document_id, string module, string FileName, string tableid, string lineNo = "", string descr = "")
         {
             bool savedInBC = false;
             try
             {
 
-                Helper.writeToFile(docno + "," + link + "," + document_id + "," + module + "," + FileName+ ",lineNo="+ lineNo, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_") + "_saveAttachment.txt");
+                Helper.writeToFile(docno + "," + link + "," + document_id + "," + module + "," + FileName + ",lineNo=" + lineNo, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_") + "_saveAttachment.txt");
                 /*Attachments.Attachments card = new Attachments.Attachments();
                 Attachments.Attachments_Service svc = new Attachments.Attachments_Service();
                 svc.Url = baseurl + "Page/Attachments";
@@ -223,12 +223,12 @@ namespace SharepointApp
                 if (string.IsNullOrEmpty(lineNo))
                 {
                     Helper.writeToFile(svc.Url, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_") + "InsertDocDBMSExec.txt");
-                    mess = svc.InsertDocDBMS(docno, link, module, FileName, document_id, tableid);
+                    mess = svc.InsertDocDBMS(docno, link, module, FileName, document_id, tableid, descr);
                 }
                 else
                 {
                     Helper.writeToFile(svc.Url, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_") + "ModifyDocDBMSExec.txt");
-                    mess= svc.ModifyDocDBMS(Convert.ToInt32(lineNo), link, FileName, module);
+                    mess = svc.ModifyDocDBMS(Convert.ToInt32(lineNo), link, FileName, module, descr);
                 }
                 Helper.writeToFile(mess, docno.Replace("/", "_").Replace("-", "_").Replace(" ", "_") + "_InsertDocDBMS.txt");
                 savedInBC = true;

@@ -855,7 +855,7 @@ namespace SharepointApp.Controllers
             url = Doc_ViewUrl + parameters;
             //------------------------------Save View Link-------------------------------
             if (!string.IsNullOrEmpty(documentid))
-                try { savedInBC = Helper.saveAttachment(document_no, url, documentid, library, filename, tableId); } catch (Exception ex) { Helper.writeToFile(ex.Message, docNo + "_saveAttachmentErr.txt"); }
+                try { savedInBC = Helper.saveAttachment(document_no, url, documentid, library, filename, tableId,"", description); } catch (Exception ex) { Helper.writeToFile(ex.Message, docNo + "_saveAttachmentErr.txt"); }
 
             if (module.Equals("EPM") || module.Equals("ERM"))//E-Procurement
             {
@@ -983,7 +983,7 @@ namespace SharepointApp.Controllers
                     parameters = "document_id=" + Helper.EncryptNew(documentid);
                     url = Doc_ViewUrl + parameters;
                     if (!string.IsNullOrEmpty(documentid))
-                        try { savedInBC = Helper.saveAttachment(document_no, url, documentid, description, details.VendorNo, tableId); } catch (Exception ex) { Helper.writeToFile(ex.Message, docNo + "_saveAttachmentErr.txt"); }
+                        try { savedInBC = Helper.saveAttachment(document_no, url, documentid, description, details.VendorNo, tableId,"", description); } catch (Exception ex) { Helper.writeToFile(ex.Message, docNo + "_saveAttachmentErr.txt"); }
 
                     //Console.WriteLine("Uploaded file: " + filePath);
                     s = "9";

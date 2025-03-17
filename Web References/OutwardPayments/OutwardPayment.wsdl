@@ -143,6 +143,7 @@
             <element minOccurs="1" maxOccurs="1" name="fileName" type="string" />
             <element minOccurs="1" maxOccurs="1" name="docId" type="string" />
             <element minOccurs="1" maxOccurs="1" name="tableId" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="description" type="string" />
           </sequence>
         </complexType>
       </element>
@@ -184,6 +185,7 @@
             <element minOccurs="1" maxOccurs="1" name="link" type="string" />
             <element minOccurs="1" maxOccurs="1" name="fileName" type="string" />
             <element minOccurs="1" maxOccurs="1" name="module" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="description" type="string" />
           </sequence>
         </complexType>
       </element>

@@ -100,6 +100,7 @@ namespace SharepointApp.Controllers
                 Helper.writeToFile(id + "," + module + "," + library, module+"_FileID.txt");
                 if (id > 0)
                 {
+                
                     using (ClientContext clientContext = new ClientContext(SiteUrl))
                     {
                         // Assume that the web site has a library named "Other Documents".

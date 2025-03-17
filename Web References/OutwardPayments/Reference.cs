@@ -485,24 +485,25 @@ namespace SharepointApp.OutwardPayments {
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:InsertDocDBMS", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="InsertDocDBMS_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
-        public string InsertDocDBMS(string document_No, string link, string module, string fileName, string docId, string tableId) {
+        public string InsertDocDBMS(string document_No, string link, string module, string fileName, string docId, string tableId, string description) {
             object[] results = this.Invoke("InsertDocDBMS", new object[] {
                         document_No,
                         link,
                         module,
                         fileName,
                         docId,
-                        tableId});
+                        tableId,
+                        description});
             return ((string)(results[0]));
         }
         
         /// <remarks/>
-        public void InsertDocDBMSAsync(string document_No, string link, string module, string fileName, string docId, string tableId) {
-            this.InsertDocDBMSAsync(document_No, link, module, fileName, docId, tableId, null);
+        public void InsertDocDBMSAsync(string document_No, string link, string module, string fileName, string docId, string tableId, string description) {
+            this.InsertDocDBMSAsync(document_No, link, module, fileName, docId, tableId, description, null);
         }
         
         /// <remarks/>
-        public void InsertDocDBMSAsync(string document_No, string link, string module, string fileName, string docId, string tableId, object userState) {
+        public void InsertDocDBMSAsync(string document_No, string link, string module, string fileName, string docId, string tableId, string description, object userState) {
             if ((this.InsertDocDBMSOperationCompleted == null)) {
                 this.InsertDocDBMSOperationCompleted = new System.Threading.SendOrPostCallback(this.OnInsertDocDBMSOperationCompleted);
             }
@@ -512,7 +513,8 @@ namespace SharepointApp.OutwardPayments {
                         module,
                         fileName,
                         docId,
-                        tableId}, this.InsertDocDBMSOperationCompleted, userState);
+                        tableId,
+                        description}, this.InsertDocDBMSOperationCompleted, userState);
         }
         
         private void OnInsertDocDBMSOperationCompleted(object arg) {
@@ -581,22 +583,23 @@ namespace SharepointApp.OutwardPayments {
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("urn:microsoft-dynamics-schemas/codeunit/OutwardPayment:ModifyDocDBMS", RequestNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", ResponseElementName="ModifyDocDBMS_Result", ResponseNamespace="urn:microsoft-dynamics-schemas/codeunit/OutwardPayment", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         [return: System.Xml.Serialization.XmlElementAttribute("return_value")]
-        public string ModifyDocDBMS(int lineNo, string link, string fileName, string module) {
+        public string ModifyDocDBMS(int lineNo, string link, string fileName, string module, string description) {
             object[] results = this.Invoke("ModifyDocDBMS", new object[] {
                         lineNo,
                         link,
                         fileName,
-                        module});
+                        module,
+                        description});
             return ((string)(results[0]));
         }
         
         /// <remarks/>
-        public void ModifyDocDBMSAsync(int lineNo, string link, string fileName, string module) {
-            this.ModifyDocDBMSAsync(lineNo, link, fileName, module, null);
+        public void ModifyDocDBMSAsync(int lineNo, string link, string fileName, string module, string description) {
+            this.ModifyDocDBMSAsync(lineNo, link, fileName, module, description, null);
         }
         
         /// <remarks/>
-        public void ModifyDocDBMSAsync(int lineNo, string link, string fileName, string module, object userState) {
+        public void ModifyDocDBMSAsync(int lineNo, string link, string fileName, string module, string description, object userState) {
             if ((this.ModifyDocDBMSOperationCompleted == null)) {
                 this.ModifyDocDBMSOperationCompleted = new System.Threading.SendOrPostCallback(this.OnModifyDocDBMSOperationCompleted);
             }
@@ -604,7 +607,8 @@ namespace SharepointApp.OutwardPayments {
                         lineNo,
                         link,
                         fileName,
-                        module}, this.ModifyDocDBMSOperationCompleted, userState);
+                        module,
+                        description}, this.ModifyDocDBMSOperationCompleted, userState);
         }
         
         private void OnModifyDocDBMSOperationCompleted(object arg) {
